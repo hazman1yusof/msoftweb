@@ -38,6 +38,10 @@ class RehabController extends defaultController
                 return $this->get_dosecode($request);
             case 'get_inscode':
                 return $this->get_inscode($request);
+            case 'comp_pat':
+                return $this->comp_pat($request);
+            case 'call_pat':
+                return $this->call_pat($request);
             
             // event stuff
             case 'doctornote_event':
@@ -603,6 +607,46 @@ class RehabController extends defaultController
         }
 
         return $table_patm;
+    }
+
+    public function comp_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','PHY')
+            ->update([
+                'episstatus' => 'COMPLETED'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed4' => '1'
+            ]);
+    }
+
+    public function call_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','PHY')
+            ->update([
+                'episstatus' => 'CALLING'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed4' => '3'
+            ]);
     }
     
 }

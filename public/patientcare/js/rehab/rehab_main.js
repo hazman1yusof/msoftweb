@@ -460,6 +460,28 @@ $(document).ready(function () {
         getdata_physio();
     }
 
+    $('#btn_comp_pat').click(function(){
+        var data = selrowData('#jqGrid');
+        console.log(data);
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            comp_pat(data.MRN,data.Episno);
+        }
+    });
+
+    $('#btn_call_pat').click(function(){
+        var data = selrowData('#jqGrid');
+        console.log(data);
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            call_pat(data.MRN,data.Episno);
+        }
+    });
+
     $('#rehabMain_tab .top.menu .item').tab({'onVisible': function (){
         let tab = $(this).data('tab');
         // console.log(tab);
@@ -723,3 +745,31 @@ function formatterpayer(cellvalue, option, rowObject){
 $('#tab_rehabMain').on('shown.bs.collapse', function (){
     SmoothScrollTo('#rehabMain_panel', 300,50);
 });
+
+function comp_pat(mrn,episno){
+    var param={
+        action:'comp_pat',
+        url: './rehab/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        alert('Patient Completed!');
+    });
+}
+
+function call_pat(mrn,episno){
+    var param={
+        action:'call_pat',
+        url: './rehab/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        alert('Patient Called!');
+    });
+}

@@ -38,6 +38,10 @@ class radiologyController extends defaultController
                 return $this->get_dosecode($request);
             case 'get_inscode':
                 return $this->get_inscode($request);
+            case 'comp_pat':
+                return $this->comp_pat($request);
+            case 'call_pat':
+                return $this->call_pat($request);
             
             // event stuff
             case 'doctornote_event':
@@ -596,5 +600,45 @@ class radiologyController extends defaultController
         }
 
         return view('hisdb.radiology.radiology_iframe',compact('mrn','episno','phase','pat_mast_data','episode_data'));
+    }
+
+    public function comp_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','RAD')
+            ->update([
+                'episstatus' => 'COMPLETED'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed3' => '1'
+            ]);
+    }
+
+    public function call_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','RAD')
+            ->update([
+                'episstatus' => 'CALLING'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed3' => '3'
+            ]);
     }
 }

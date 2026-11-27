@@ -214,6 +214,19 @@
 						@else {{'PATIENT LIST'}}
 						@endif
 					</strong></h5>
+
+	                <div style="float: right; padding: 5px 4px 10px 10px;">
+	                    <div class="mini basic ui buttons">
+	                        <button id="timer_play" class="ui disabled icon button">
+	                            <i class="left play icon"></i>
+	                            Play
+	                        </button>
+	                        <button id="timer_stop" class="ui icon button">
+	                            <i class="right stop icon"></i>
+	                            Stop
+	                        </button>
+	                    </div>
+	                </div>
 				</div>
 				<table id="grid-command-buttons" class="table table-condensed table-hover table-striped" width="100%" data-ajax="true">
 	                <thead>

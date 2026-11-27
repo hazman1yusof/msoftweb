@@ -81,25 +81,7 @@ if(mr_flag == 0){
                     var retval = `<div style="padding-bottom:20px">`+row.reg_date+`</div>`;
 
                     if($('#curpat').val() == 'true'){
-
-                        retval = retval+`<div class='dv1'>
-                            <span class="st1">
-                                <i data-lucide="circle-minus" width="15" height="15" color="grey"></i>
-                                <small>lab</small>
-                            </span>
-                            <span class="st1">
-                                <i data-lucide="circle-check" width="15" height="15" color="darkgreen"></i>
-                                <small>rad</small>
-                            </span>
-                            <span class="st1">
-                                <i data-lucide="circle-x" width="15" height="15" color="darkred"></i>
-                                <small>phy</small>
-                            </span>
-                            <span class="st1">
-                                <i data-lucide="circle-x" width="15" height="15" color="darkred"></i>
-                                <small>diet</small>
-                            </span>
-                        </div>`;
+                        retval = retval+icon_value(row);
                     }
 
                     return retval;
@@ -1137,4 +1119,33 @@ function getrow_bootgrid(
 
 function show_field(fld){
     return (fld==undefined || fld==null)?'':fld;
+}
+
+function icon_value(row){
+    var lab = ``;
+    var rad = ``;
+    var rehab = ``;
+
+    switch(row.bed2){
+        case '1': lab = `<span class="st1"><i data-lucide="circle-check" width="18" height="18" color="green" stroke-width="1.25"></i><small>lab</small></span>`;break;
+        case '2': lab = `<span class="st1"><i data-lucide="users-round" width="18" height="18" color="#6666ff" stroke-width="1.25"></i><small>lab</small></span>`;break;
+        case '3': lab = `<span class="st1"><i data-lucide="megaphone" width="18" height="18" color="red" stroke-width="1.25"></i><small>lab</small></span>`;break;
+        default : lab = `<span class="st1"><i data-lucide="circle-minus" width="18" height="18" color="darkgrey" stroke-width="1.25"></i><small>lab</small></span>`;break;            
+    }
+
+    switch(row.bed3){
+        case '1': rad = `<span class="st1"><i data-lucide="circle-check" width="18" height="18" color="green" stroke-width="1.25"></i><small>rad</small></span>`;break;
+        case '2': rad = `<span class="st1"><i data-lucide="users-round" width="18" height="18" color="#6666ff" stroke-width="1.25"></i><small>rad</small></span>`;break;
+        case '3': rad = `<span class="st1"><i data-lucide="megaphone" width="18" height="18" color="red" stroke-width="1.25"></i><small>rad</small></span>`;break;
+        default : rad = `<span class="st1"><i data-lucide="circle-minus" width="18" height="18" color="darkgrey" stroke-width="1.25"></i><small>rad</small></span>`;break;
+    }
+
+    switch(row.bed4){
+        case '1': rehab = `<span class="st1"><i data-lucide="circle-check" width="18" height="18" color="green" stroke-width="1.25"></i><small>rehab</small></span>`;break;
+        case '2': rehab = `<span class="st1"><i data-lucide="users-round" width="18" height="18" color="#6666ff" stroke-width="1.25"></i><small>rehab</small></span>`;break;
+        case '3': rehab = `<span class="st1"><i data-lucide="megaphone" width="18" height="18" color="red" stroke-width="1.25"></i><small>rehab</small></span>`;break;
+        default : rehab = `<span class="st1"><i data-lucide="circle-minus" width="18" height="18" color="darkgrey" stroke-width="1.25"></i><small>rehab</small></span>`;break;
+    }
+
+    return `<div class='dv1'>`+lab+rad+rehab+`</div>`
 }

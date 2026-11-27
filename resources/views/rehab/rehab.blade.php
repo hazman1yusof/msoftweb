@@ -115,6 +115,20 @@
                         </button>
                     </div>
                 </div>
+                
+                <div style="float: right; padding: 5px 4px 10px 10px;">
+                    <div class="mini basic ui buttons">
+                        <button id="btn_comp_pat" class="ui icon button">
+                            <i class="check circle outline icon"></i>
+                            Complete Patient
+                        </button>
+                        <button id="btn_call_pat" class="ui orange icon button">
+                            <i class="bullhorn icon"></i>
+                            Call Patient
+                        </button>
+                    </div>
+                </div>
+                
             </div>
         </div>
     </div>

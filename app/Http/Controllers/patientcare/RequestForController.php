@@ -1205,46 +1205,20 @@ class RequestForController extends defaultController
         }
     }
 
-    public function transfer_to_radiology(Request $request){
-        // DB::table('hisdb.episode')
-        //     ->where('mrn','=',$request->mrn)
-        //     ->where('episno','=',$request->episno)
-        //     ->where('compcode','=',session('compcode'))
-        //     ->update([
-        //         'regdept' => 'RAD',
-        //         'epistycode' => 'OP',
-        //         'lastuser'  => session('username'),
-        //         'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-        //     ]);
-
-
-        $queue = DB::table('hisdb.queue')
-                    ->where('mrn','=',$request->mrn)
-                    ->where('episno','=',$request->episno)
-                    ->where('deptcode','=','RAD');
-
-        if(!$queue->exists()){
-            DB::table('hisdb.queue') 
-                ->insert([
-                    'compcode' => session('compcode'),
-                    'mrn' => $request->mrn,
-                    'episno' => $request->episno,
-                    'deptcode' =>'RAD',
-                    'epistycode' => 'OP',
-                    'chggroup' => 'OP',
-                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
-                    'lastuser'  => session('username'),
-                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-                ]);
-        }
-    }
-
     public function transfer_to_laboratory(Request $request){
-
         $queue = DB::table('hisdb.queue')
                     ->where('mrn','=',$request->mrn)
                     ->where('episno','=',$request->episno)
                     ->where('deptcode','=','LAB');
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed2' => '2'
+            ]);
 
         if(!$queue->exists()){
             DB::table('hisdb.queue') 
@@ -1258,6 +1232,71 @@ class RequestForController extends defaultController
                     'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
                     'lastuser'  => session('username'),
                     'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                    'bed2' => '2',
+                ]);
+        }
+    }
+
+    public function transfer_to_radiology(Request $request){
+        $queue = DB::table('hisdb.queue')
+                    ->where('mrn','=',$request->mrn)
+                    ->where('episno','=',$request->episno)
+                    ->where('deptcode','=','RAD');
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed3' => '2'
+            ]);
+
+        if(!$queue->exists()){
+            DB::table('hisdb.queue') 
+                ->insert([
+                    'compcode' => session('compcode'),
+                    'mrn' => $request->mrn,
+                    'episno' => $request->episno,
+                    'deptcode' =>'RAD',
+                    'epistycode' => 'OP',
+                    'chggroup' => 'OP',
+                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                    'lastuser'  => session('username'),
+                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                    'bed3' => '2',
+                ]);
+        }
+    }
+
+    public function transfer_to_rehab(Request $request){
+        $queue = DB::table('hisdb.queue')
+                    ->where('mrn','=',$request->mrn)
+                    ->where('episno','=',$request->episno)
+                    ->where('deptcode','=','PHY');
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed4' => '2'
+            ]);
+
+        if(!$queue->exists()){
+            DB::table('hisdb.queue') 
+                ->insert([
+                    'compcode' => session('compcode'),
+                    'mrn' => $request->mrn,
+                    'episno' => $request->episno,
+                    'deptcode' =>'PHY',
+                    'epistycode' => 'OP',
+                    'chggroup' => 'OP',
+                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                    'lastuser'  => session('username'),
+                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                    'bed4' => '2',
                 ]);
         }
     }
@@ -1997,39 +2036,6 @@ class RequestForController extends defaultController
             
             return response('Error DB rollback!'.$e, 500);
             
-        }
-    }
-
-    public function transfer_to_rehab(Request $request){
-        // DB::table('hisdb.episode')
-        //     ->where('mrn','=',$request->mrn)
-        //     ->where('episno','=',$request->episno)
-        //     ->where('compcode','=',session('compcode'))
-        //     ->update([
-        //         'regdept' => 'RAD',
-        //         'epistycode' => 'OP',
-        //         'lastuser'  => session('username'),
-        //         'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-        //     ]);
-
-        $queue = DB::table('hisdb.queue')
-                    ->where('mrn','=',$request->mrn)
-                    ->where('episno','=',$request->episno)
-                    ->where('deptcode','=','PHY');
-
-        if(!$queue->exists()){
-            DB::table('hisdb.queue') 
-                ->insert([
-                    'compcode' => session('compcode'),
-                    'mrn' => $request->mrn,
-                    'episno' => $request->episno,
-                    'deptcode' =>'PHY',
-                    'epistycode' => 'OP',
-                    'chggroup' => 'OP',
-                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
-                    'lastuser'  => session('username'),
-                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-                ]);
         }
     }
     
