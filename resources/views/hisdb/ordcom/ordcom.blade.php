@@ -11,7 +11,7 @@
 			<span class="fa fa-plus-square-o"></span> Order
 		</button> -->
 	</div>
-	<div class="panel-heading clearfix collapsed position" id="toggle_ordcom" style="height: 75px;" @if($phase == '2' || $phase == '2.lab' || $phase == '2.rad' || $phase == '2.rehab') @else data-toggle="collapse" data-target="#jqGrid_ordcom_panel" @endif>
+	<div class="panel-heading clearfix collapsed position" id="toggle_ordcom" style="height: 75px;" @if($phase == '2' || $phase == '2.lab' || $phase == '2.rad' || $phase == '2.rehab') @else  @endif>
 		<span id="ordcom_panel_title" style="display: none;">
 			<b>NAME: <span id="name_show_ordcom"></span></b><br>
 			MRN: <span id="mrn_show_ordcom"></span>
@@ -32,8 +32,8 @@
             <i class="glyphicon glyphicon-chevron-down" style="font-size:24px;margin: 0 0 0 12px" data-toggle="collapse" data-target="#jqGrid_ordcom_panel" ></i >
 		@else
 			<input type="hidden" id="ordcom_phase" value="0">
-			<i class="arrow fa fa-angle-double-up" style="font-size:24px;margin: 0 0 0 12px"></i>
-			<i class="arrow fa fa-angle-double-down" style="font-size:24px;margin: 0 0 0 12px"></i>
+			<i class="arrow fa fa-angle-double-up" style="font-size:24px;margin: 0 0 0 12px" data-toggle="collapse" data-target="#jqGrid_ordcom_panel"></i>
+			<i class="arrow fa fa-angle-double-down" style="font-size:24px;margin: 0 0 0 12px" data-toggle="collapse" data-target="#jqGrid_ordcom_panel"></i>
 		@endif
 		<div class="pull-right" style="position: absolute; padding: 0 0 0 0; right: 100px; top: 5px;">
 			<h5 style="margin-bottom: 5px;">Order Entry</h5>

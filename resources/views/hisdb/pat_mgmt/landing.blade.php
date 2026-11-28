@@ -80,6 +80,7 @@
 			display: flex;
     		flex-direction: column;
     		padding: 0px 2px;
+    		align-items: center;
 		}
 		span.st1 small{
 			font-size: 70%;
@@ -171,6 +172,9 @@
 
 				<button id="btn_labelform" type="button" class="btn btn-default btn-md" >
 				<img src="img/labelform.png" width="22" />Patient Form</button>
+
+				<button id="btn_idband" type="button" class="btn btn-default btn-md" >
+				<img src="img/idband.png" width="22" />ID Band</button>
 				@endif
 			</div>
 
@@ -207,7 +211,7 @@
 
 			<div class="panel panel-primary" style="position: relative;margin: 0 12px 12px 12px">
 				<div  class="panel-heading clearfix">
-					<h5><strong>
+					<h5 class="pull-left"><strong>
 						@if (request()->get('curpat') == 'true' && request()->get('epistycode') == 'IP'){{'CURRENT IN-PATIENT'}}
 						@elseif (request()->get('curpat') == 'true' && request()->get('epistycode') == 'OP'){{'CURRENT OUT-PATIENT'}}
 						@elseif (request()->get('curpat') == 'true' && request()->get('epistycode') == 'DP'){{'CURRENT DAY-PATIENT'}}
@@ -215,18 +219,17 @@
 						@endif
 					</strong></h5>
 
-	                <div style="float: right; padding: 5px 4px 10px 10px;">
-	                    <div class="mini basic ui buttons">
-	                        <button id="timer_play" class="ui disabled icon button">
-	                            <i class="left play icon"></i>
-	                            Play
-	                        </button>
-	                        <button id="timer_stop" class="ui icon button">
-	                            <i class="right stop icon"></i>
-	                            Stop
-	                        </button>
-	                    </div>
-	                </div>
+	                <div class="pull-right p-2">
+					    <div class="btn-group btn-xs">
+					        <button id="timer_play" class="btn btn-secondary" style="color: black;font-size: 12px;color: black;">
+					            <i class="fa fa-play" aria-hidden="true"> Play</i>
+					        </button>
+
+					        <button id="timer_stop" class="btn btn-secondary" disabled style="color: black;font-size: 12px;color: black;">
+					            <i class="fa fa-stop" aria-hidden="true"> Stop</i>
+					        </button>
+					    </div>
+					</div>
 				</div>
 				<table id="grid-command-buttons" class="table table-condensed table-hover table-striped" width="100%" data-ajax="true">
 	                <thead>

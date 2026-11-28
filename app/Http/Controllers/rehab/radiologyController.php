@@ -40,6 +40,8 @@ class radiologyController extends defaultController
                 return $this->get_inscode($request);
             case 'comp_pat':
                 return $this->comp_pat($request);
+            case 'inpr_pat':
+                return $this->inpr_pat($request);
             case 'call_pat':
                 return $this->call_pat($request);
             
@@ -620,6 +622,36 @@ class radiologyController extends defaultController
             ->update([
                 'bed3' => '1'
             ]);
+
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
+    }
+
+    public function inpr_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','RAD')
+            ->update([
+                'episstatus' => 'In Progress'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed3' => '4'
+            ]);
+            
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
     }
 
     public function call_pat(Request $request){
@@ -640,5 +672,10 @@ class radiologyController extends defaultController
             ->update([
                 'bed3' => '3'
             ]);
+
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
     }
 }

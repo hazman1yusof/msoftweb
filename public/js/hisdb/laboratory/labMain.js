@@ -138,6 +138,7 @@ $(document).ready(function () {
                 // if(checkifedited()){
                 //  return false;
                 // }
+                hide_all_panel();
                 $('button#timer_stop').click();
                 // urlParam_trans.mrn = selrowData('#jqGrid').MRN;
                 // urlParam_trans.episno = selrowData('#jqGrid').Episno;
@@ -236,6 +237,7 @@ $(document).ready(function () {
                 //  return false;
                 // }
                 // empty_userfile();
+                hide_all_panel();
                 $('button#timer_stop').click();
                 $('#labMain_tab .top.menu .item').tab('change tab','rehabilitation');
                 // urlParam_trans.mrn = selrowData('#jqGrid').MRN;
@@ -485,12 +487,21 @@ $(document).ready(function () {
 
     $('#btn_comp_pat').click(function(){
         var data = selrowData('#jqGrid');
-        console.log(data);
 
         if(data.length === 0){
             alert('select Patient first');
         }else{
             comp_pat(data.MRN,data.Episno);
+        }
+    });
+
+    $('#btn_inpr_pat').click(function(){
+        var data = selrowData('#jqGrid');
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            inpr_pat(data.MRN,data.Episno);
         }
     });
 
@@ -568,27 +579,67 @@ $('#tab_labMain').on('shown.bs.collapse', function (){
 function comp_pat(mrn,episno){
     var param={
         action:'comp_pat',
-        url: './rehab/table',
+        url: './laboratory/table',
         mrn: mrn,
         episno: episno
     }
     $.get( param.url+"?"+$.param(param), function( data ) {
         
     },'json').done(function(data) {
+        $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_comp_pat').addClass('disabled');
+
         alert('Patient Completed!');
+
+        hide_allbtn(true);
+    });
+}
+
+function inpr_pat(mrn,episno){
+    var param={
+        action:'inpr_pat',
+        url: './laboratory/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        $('#btn_inpr_pat').addClass('disabled');
+        $('#btn_comp_pat').removeClass('disabled');
+
+        hide_allbtn(false);
     });
 }
 
 function call_pat(mrn,episno){
     var param={
         action:'call_pat',
-        url: './rehab/table',
+        url: './laboratory/table',
         mrn: mrn,
         episno: episno
     }
     $.get( param.url+"?"+$.param(param), function( data ) {
         
     },'json').done(function(data) {
-        alert('Patient Called!');
+        $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_comp_pat').addClass('disabled');
+
+        hide_allbtn(true);
     });
+}
+
+function hide_all_panel(){
+    $('div.panel-collapse:not(#tabBio,#tabAddr,#tabEpisode)').collapse('hide');
+}
+
+hide_allbtn(true);
+function hide_allbtn(hide){
+    if(hide){
+        $('div.ui.small.blue.icon.buttons').hide();
+        $('table.ui-pager-table').hide();
+    }else{
+        $('div.ui.small.blue.icon.buttons').show();
+        $('table.ui-pager-table').show();
+    }
 }

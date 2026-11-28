@@ -55,6 +55,20 @@
                         </button>
                     </div>
                 </div>
+                
+                <div style="float: right; padding: 5px 4px 10px 10px;">
+                    <div class="mini ui basic buttons">
+                        <button id="btn_comp_pat" class="ui green icon button disabled">
+                            <i class="check circle outline icon"></i>
+                            <span id="spn_comp_pat">Completed</span>
+                        </button>
+                        <button id="btn_inpr_pat" class="ui icon button">
+                            <i class="hourglass half icon"></i>
+                            <span id="spn_inpr_pat">In Progress</span>
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

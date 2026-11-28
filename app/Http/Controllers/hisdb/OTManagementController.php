@@ -23,6 +23,12 @@ class OTManagementController extends defaultController
         switch($request->action){
             case 'get_table_operRecList':
                 return $this->get_table_operRecList($request);
+            case 'comp_pat':
+                return $this->comp_pat($request);
+            case 'inpr_pat':
+                return $this->inpr_pat($request);
+            case 'call_pat':
+                return $this->call_pat($request);
             
             // event stuff
             case 'operRecList_event':
@@ -280,6 +286,81 @@ class OTManagementController extends defaultController
                 'weight' => $request->weight,
             ]);
     
+    }
+
+    public function comp_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','OT')
+            ->update([
+                'episstatus' => 'COMPLETED'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed5' => '1'
+            ]);
+
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
+    }
+
+    public function inpr_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','OT')
+            ->update([
+                'episstatus' => 'In Progress'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed5' => '4'
+            ]);
+            
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
+    }
+
+    public function call_pat(Request $request){
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','OT')
+            ->update([
+                'episstatus' => 'CALLING'
+            ]);
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed5' => '3'
+            ]);
+
+        $responce = new stdClass();
+        $responce->mrn = $request->mrn;
+        $responce->episno = $request->episno;
+        return json_encode($responce);
     }
     
 }

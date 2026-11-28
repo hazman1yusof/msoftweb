@@ -151,6 +151,7 @@ $(document).ready(function () {
 			height: 365,
 			rowNum: 30,
 			onSelectRow:function(rowid, selected){
+                hide_all_panel();
 				$('button#timer_stop').click();
 				populate_otMain(selrowData('#jqGrid'));
 				populate_otmgmt_div(selrowData('#jqGrid'));
@@ -246,6 +247,7 @@ $(document).ready(function () {
 			height: 365,
 			rowNum: 30,
 			onSelectRow:function(rowid, selected){
+                hide_all_panel();
 				$('button#timer_stop').click();
 				$('#otMain_tab .top.menu .item').tab('change tab','preoperative');
 				// refreshGrid('#jqGridAddNotesPreop',urlParam_AddNotesPreop,'add_preop_save');
@@ -364,7 +366,6 @@ $(document).ready(function () {
                 break;
         }
 
-		
     }});
 
 	// var unsaved = false;
@@ -620,6 +621,36 @@ $(document).ready(function () {
 				// code block
 		}
 	}
+
+    $('#btn_comp_pat').click(function(){
+        var data = selrowData('#jqGrid');
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            comp_pat(data.MRN,data.Episno);
+        }
+    });
+
+    $('#btn_inpr_pat').click(function(){
+        var data = selrowData('#jqGrid');
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            inpr_pat(data.MRN,data.Episno);
+        }
+    });
+
+    $('#btn_call_pat').click(function(){
+        var data = selrowData('#jqGrid');
+
+        if(data.length === 0){
+            alert('select Patient first');
+        }else{
+            call_pat(data.MRN,data.Episno);
+        }
+    });
 	
 });
 var dialog_op_unit = new ordialog(
@@ -756,4 +787,72 @@ function stop_scroll_on(){
     $('div.paneldiv').on('mouseleave',function(){
         $('body').removeClass('stop-scrolling')
     });
+}
+
+function comp_pat(mrn,episno){
+    var param={
+        action:'comp_pat',
+        url: './otmanagement/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_comp_pat').addClass('disabled');
+
+        alert('Patient Completed!');
+
+        hide_allbtn(true);
+    });
+}
+
+function inpr_pat(mrn,episno){
+    var param={
+        action:'inpr_pat',
+        url: './otmanagement/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        $('#btn_inpr_pat').addClass('disabled');
+        $('#btn_comp_pat').removeClass('disabled');
+
+        hide_allbtn(false);
+    });
+}
+
+function call_pat(mrn,episno){
+    var param={
+        action:'call_pat',
+        url: './otmanagement/table',
+        mrn: mrn,
+        episno: episno
+    }
+    $.get( param.url+"?"+$.param(param), function( data ) {
+        
+    },'json').done(function(data) {
+        $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_comp_pat').addClass('disabled');
+
+        hide_allbtn(true);
+    });
+}
+
+function hide_all_panel(){
+    $('div.panel-collapse:not(#tabBio,#tabAddr,#tabEpisode)').collapse('hide');
+}
+
+hide_allbtn(true);
+function hide_allbtn(hide){
+    if(hide){
+        $('div.ui.small.blue.icon.buttons').hide();
+        $('table.ui-pager-table').hide();
+    }else{
+        $('div.ui.small.blue.icon.buttons').show();
+        $('table.ui-pager-table').show();
+    }
 }

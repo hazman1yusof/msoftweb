@@ -309,6 +309,7 @@ class RequestForController extends defaultController
                         ]);
                 }
             }else if($request->req_type == 'OT'){
+                $this->transfer_to_OT($request);
                 // DB::table('hisdb.pat_otbook')
                 //     ->insert([
                 //         'compcode' => session('compcode'),
@@ -423,6 +424,10 @@ class RequestForController extends defaultController
                         'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
                         'computerid' => session('computerid'),
                     ]);
+            }
+
+            if($request->req_type == 'OT'){
+                $this->transfer_to_OT($request);
             }
             
             DB::table('hisdb.episode')
@@ -1297,6 +1302,38 @@ class RequestForController extends defaultController
                     'lastuser'  => session('username'),
                     'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
                     'bed4' => '2',
+                ]);
+        }
+    }
+
+    public function transfer_to_OT(Request $request){
+        $queue = DB::table('hisdb.queue')
+                    ->where('mrn','=',$request->mrn)
+                    ->where('episno','=',$request->episno)
+                    ->where('deptcode','=','OT');
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed5' => '2'
+            ]);
+
+        if(!$queue->exists()){
+            DB::table('hisdb.queue') 
+                ->insert([
+                    'compcode' => session('compcode'),
+                    'mrn' => $request->mrn,
+                    'episno' => $request->episno,
+                    'deptcode' =>'OT',
+                    'epistycode' => 'IP',
+                    'chggroup' => 'IP',
+                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                    'lastuser'  => session('username'),
+                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                    'bed5' => '2',
                 ]);
         }
     }

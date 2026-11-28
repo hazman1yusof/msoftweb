@@ -117,14 +117,18 @@
                 </div>
                 
                 <div style="float: right; padding: 5px 4px 10px 10px;">
-                    <div class="mini basic ui buttons">
-                        <button id="btn_comp_pat" class="ui icon button">
+                    <div class="mini ui basic buttons">
+                        <button id="btn_comp_pat" class="ui green icon button disabled">
                             <i class="check circle outline icon"></i>
-                            Complete Patient
+                            <span id="spn_comp_pat">Completed</span>
                         </button>
-                        <button id="btn_call_pat" class="ui orange icon button">
+                        <button id="btn_inpr_pat" class="ui icon button disabled">
+                            <i class="hourglass half icon"></i>
+                            <span id="spn_inpr_pat">In Progress</span>
+                        </button>
+                        <button id="btn_call_pat" class="ui icon button">
                             <i class="bullhorn icon"></i>
-                            Call Patient
+                            <span id="spn_call_pat">Call Patient</span>
                         </button>
                     </div>
                 </div>
