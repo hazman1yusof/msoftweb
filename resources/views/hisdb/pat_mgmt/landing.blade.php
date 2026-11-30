@@ -389,6 +389,7 @@
 		};
 	</script>
 	
+	<script type="text/javascript" src="js/hisdb/pat_mgmt/landing.js?v=1.14"></script>
 	@if (request()->get('curpat') == 'true')
 		
 		@if (request()->get('epistycode') == 'OP')
@@ -563,7 +564,6 @@
 			
 			<script type="text/javascript" src="js/hisdb/discharge/discharge.js?v=1.1"></script>
 			<script type="text/javascript" src="js/hisdb/ward_main/ward_main.js?v=1.2"></script>
-			<script type="text/javascript" src="js/hisdb/icdprocedure_MR/icdprocedure_MR.js"></script>
 		@endif
 		
 	@endif
@@ -578,11 +578,17 @@
 		<script type="text/javascript" src="js/hisdb/pat_mgmt/pat_nok.js"></script>
 		<script type="text/javascript" src="js/hisdb/pat_mgmt/pat_emr.js"></script>
 		<script type="text/javascript" src="js/hisdb/pat_mgmt/textfield_modal.js"></script>
+		<script>
+			var textfield_modal = new textfield_modal();
+			textfield_modal.ontabbing();
+			textfield_modal.checking();
+			textfield_modal.clicking();
+		</script>
 		<script type="text/javascript" src="js/hisdb/pat_mgmt/qrgen.js?v=1"></script>
 	@elseif($mr_flag == 1)
+		<script type="text/javascript" src="js/hisdb/icdprocedure_MR/icdprocedure_MR.js"></script>
     	<script type="text/javascript" src="{{ asset('js/hisdb/pat_mgmt/pat_mgmt_main_iframe.js?v=1.2') }}"></script>
 	@endif
-	<script type="text/javascript" src="js/hisdb/pat_mgmt/landing.js?v=1.14"></script>
 	
 	</div>
 

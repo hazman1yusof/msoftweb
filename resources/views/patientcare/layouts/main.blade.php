@@ -108,7 +108,10 @@
     <script src="{{ asset('patientcare/js/main.js') }}"></script>
 
     <script type="text/javascript">
-        $( document ).ready(function() {
+        // $( document ).ready(function() {
+        //     $(".preloader").fadeOut();
+        // });
+        $(function() {
             $(".preloader").fadeOut();
         });
     </script>  

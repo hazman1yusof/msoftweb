@@ -379,5 +379,4 @@ function textfield_modal(){
             });
           }
     });
-
 }
