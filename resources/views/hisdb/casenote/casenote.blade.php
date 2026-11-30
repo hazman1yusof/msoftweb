@@ -118,7 +118,7 @@
         });
     </script>
     
-    <script src="js/hisdb/casenote/casenote.js"></script>
+    <script src="js/hisdb/casenote/casenote.js?v=1.1"></script>
     <script src="js/hisdb/pat_mgmt/pat_nok_MR.js"></script>
     <script src="js/hisdb/pat_mgmt/pat_emr_MR.js"></script>
     <script src="js/hisdb/pat_mgmt/textfield_modal_MR.js"></script>

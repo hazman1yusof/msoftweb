@@ -63,6 +63,7 @@ $(document).ready(function (){
 			{ label: 'Case', name: 'case_description', width: 50, editoptions: { style: "text-transform: uppercase" } },
 			{ label: 'Pt Visit', name: 'ep_regdept', width: 30 },
 			{ label: 'Doctor', name: 'doctorname', width: 70, editoptions: { style: "text-transform: uppercase" } },
+			{ label: 'Payer', name: 'payername', width: 70, editoptions: { style: "text-transform: uppercase" } },
 			{ label: 'End Date', name: 'ep_dischargedate', width: 50, formatter: dateFormatter, unformat: dateUNFormatter },
 			{ label: ' ', width: 20, classes: 'wrap', formatter: buttonformatter_casenote },
 			{ label: 'idno', name: 'idno', width: 10, hidden: true, key: true },
