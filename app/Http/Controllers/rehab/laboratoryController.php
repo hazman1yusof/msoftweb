@@ -638,7 +638,7 @@ class laboratoryController extends defaultController
             ->where('episno',$request->episno)
             ->where('deptcode','ALL')
             ->update([
-                'bed4' => '4'
+                'bed2' => '4'
             ]);
             
         $responce = new stdClass();
