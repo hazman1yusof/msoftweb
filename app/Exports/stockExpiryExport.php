@@ -30,12 +30,14 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
     * @return \Illuminate\Support\Collection
     */
     
-    public function __construct($item_from,$item_to,$datefr,$dateto)
+    public function __construct($item_from,$item_to,$datefr,$dateto,$unit_from,$unit_to)
     {
         $this->item_from = $item_from;
         $this->item_to = $item_to;
         $this->datefr = $datefr;
         $this->dateto = $dateto;
+        $this->unit_from = $unit_from;
+        $this->unit_to = $unit_to;
 
         $this->comp = DB::table('sysdb.company')
             ->where('compcode','=',session('compcode'))
@@ -62,6 +64,11 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
         if(empty($item_from)){
             $item_from = '%';
         }
+        $unit_from = $this->unit_from;
+        if(empty($unit_from)){
+            $unit_from = '%';
+        }
+        $unit_to = $this->unit_to;
         $item_to = $this->item_to;
         $datefr = Carbon::parse($this->datefr)->format('Y-m-d');
         $dateto = Carbon::parse($this->dateto)->format('Y-m-d');
@@ -72,13 +79,13 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
                     $join = $join->on('p.itemcode', '=', 'e.itemcode')
                                 ->on('p.uomcode', '=', 'e.uomcode')
                                 ->where('p.compcode', '=', session('compcode'))
-                                ->where('p.unit', '=', session('unit'))
+                                ->where('p.unit', '=', 'e.unit')
                                 ->where('p.recstatus', '=', 'ACTIVE');
                 })
                 ->where('e.balqty','!=','0')
                 ->where('e.compcode',session('compcode'))
-                ->where('e.unit',session('unit'))
                 ->where('e.year', '=', Carbon::now("Asia/Kuala_Lumpur")->format('Y'))
+                ->whereBetween('e.unit',[$unit_from,$unit_to.'%'])
                 ->whereBetween('e.itemcode',[$item_from,$item_to.'%'])
                 ->whereBetween('e.expdate', [$datefr, $dateto])
                 ->orderBy('e.itemcode', 'ASC')

@@ -28,7 +28,11 @@ class stockExpiryController extends defaultController
     }
 
     public function showExcel(Request $request){
-        return Excel::download(new stockExpiryExport($request->item_from,$request->item_to,$request->datefr,$request->dateto), 'stockExpiryExport.xlsx');
+
+        $unit_from = $request->unit_from;
+        $unit_to = $request->unit_to;
+
+        return Excel::download(new stockExpiryExport($request->item_from,$request->item_to,$request->datefr,$request->dateto,$unit_from,$unit_to), 'stockExpiryExport.xlsx');
     }
 
     public function showpdf(Request $request){

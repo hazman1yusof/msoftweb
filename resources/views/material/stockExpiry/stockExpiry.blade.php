@@ -73,6 +73,28 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="col-md-6">
+                                    <label class="control-label" for="Scol">Unit From</label>
+                                    <div class='input-group'>
+                                        <input id="unit_from" name="unit_from" type="text" class="form-control input-sm" autocomplete="off" value="">
+                                        <a class='input-group-addon btn btn-primary'><span class='fa fa-ellipsis-h'></span></a>
+                                    </div>
+                                    <span class="help-block"></span>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="control-label" for="Scol">Unit To</label>
+                                    <div class='input-group'>
+                                        <input id="unit_to" name="unit_to" type="text" class="form-control input-sm" autocomplete="off" data-validation="required" data-validation-error-msg="Please Enter Value" value="ZZZ">
+                                        <a class='input-group-addon btn btn-primary'><span class='fa fa-ellipsis-h'></span></a>
+                                    </div>
+                                    <span class="help-block"></span>
+                                </div>
+                            </div>
+                        </div>
                         
                         <div class="col-md-12" style="padding-top: 30px;padding-bottom: 30px;">
                             <div class="form-group">
