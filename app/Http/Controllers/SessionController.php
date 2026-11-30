@@ -342,6 +342,9 @@ class SessionController extends Controller
             //4. return pvalue1
             $mrn = $pvalue1;
 
+            $newic = preg_replace('/[^0-9]/', '', $request->newic);
+            $dob = Carbon::createFromFormat('ymd', substr($newic, 0, 6))->format('Y-m-d');
+
             $array_insert = [
                 'MRN' => $mrn,
                 'Episno' => 0,
@@ -354,8 +357,8 @@ class SessionController extends Controller
                 'first_visit_date' => Carbon::now("Asia/Kuala_Lumpur"),
                 'last_visit_date' => Carbon::now("Asia/Kuala_Lumpur"),
                 'name' => $request->name,
-                'newic' => $request->newic,
-                'dob' => $request->dob, 
+                'newic' => $newic,
+                'dob' => $dob, 
                 'telhp' => $request->telhp,
             ];
 
@@ -376,7 +379,7 @@ class SessionController extends Controller
                         "episno" => 0,
                         "adddate" => Carbon::now("Asia/Kuala_Lumpur"),
                         "adduser" => 'SYSTEM-QRCODE',
-                        'Newic'    => $request->newic,
+                        'Newic'    => $newic,
                         'Name'    => $request->name,
                         'telhp'    => $request->telhp,
                         'apptdate' => Carbon::now("Asia/Kuala_Lumpur")

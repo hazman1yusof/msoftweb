@@ -86,15 +86,11 @@
                             </div>
                             <div class="form-group">
                                 <small for="ic">I/C Number</small>
-                                <input type="text" name="newic" class="form-control" required>
+                                <input type="text" name="newic" class="form-control" required placeholder="e.g. 890128014381">
                             </div>
                             <div class="form-group">
                                 <small for="ic">Handphone</small>
                                 <input type="text" name="telhp" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <small for="ic">DOB</small>
-                                <input type="date" name="dob" class="form-control" required>
                             </div>
                             <!-- <div class="form-group">
                                 <small for="name">Name</small>
