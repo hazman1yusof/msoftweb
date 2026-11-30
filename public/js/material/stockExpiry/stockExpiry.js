@@ -42,7 +42,7 @@ $(document).ready(function () {
 	});
 
 	$('#excelgen').click(function(){
-		window.location='./stockExpiry/showExcel?item_from='+$('#item_from').val()+'&item_to='+$("#item_to").val()+'&datefr='+$("#datefr").val()+'&dateto='+$("#dateto").val();
+		window.location='./stockExpiry/showExcel?item_from='+$('#item_from').val()+'&item_to='+$("#item_to").val()+'&datefr='+$("#datefr").val()+'&dateto='+$("#dateto").val()+'&unit_from='+$("#unit_from").val()+'&unit_to='+$("#unit_to").val();
 	});
 
     /////////////////////////////////////dialog handler///////////////////////////////

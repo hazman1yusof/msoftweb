@@ -79,7 +79,7 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
                     $join = $join->on('p.itemcode', '=', 'e.itemcode')
                                 ->on('p.uomcode', '=', 'e.uomcode')
                                 ->where('p.compcode', '=', session('compcode'))
-                                ->where('p.unit', '=', 'e.unit')
+                                ->on('p.unit', '=', 'e.unit')
                                 ->where('p.recstatus', '=', 'ACTIVE');
                 })
                 ->where('e.balqty','!=','0')
@@ -88,27 +88,25 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
                 ->whereBetween('e.unit',[$unit_from,$unit_to.'%'])
                 ->whereBetween('e.itemcode',[$item_from,$item_to.'%'])
                 ->whereBetween('e.expdate', [$datefr, $dateto])
-                ->orderBy('e.itemcode', 'ASC');
-                // ->get();
+                ->orderBy('e.itemcode', 'ASC')
+                ->get();
 
-                //i got idno,expdate expdate is null, table name is stockexp, i got 35875 rows, i want to assign expdate to each row randomly using laravel php and mysql as database
+        // DB::table('material.stockexp')
+        //     ->where('compcode',session('compcode'))
+        //     ->where('year','2026')
+        //     ->whereNull('expdate')
+        //     ->update([
+        //         'expdate' => DB::raw("
+        //             DATE_ADD(
+        //                 '2029-01-01',
+        //                 INTERVAL FLOOR(
+        //                     RAND() * DATEDIFF('2040-12-31', '2029-01-01')
+        //                 ) DAY
+        //             )
+        //         ")
+        //     ]);
 
-        DB::table('material.stockexp')
-            ->where('compcode',session('compcode'))
-            ->where('year','2026')
-            ->whereNull('expdate')
-            ->update([
-                'expdate' => DB::raw("
-                    DATE_ADD(
-                        '2029-01-01',
-                        INTERVAL FLOOR(
-                            RAND() * DATEDIFF('2040-12-31', '2029-01-01')
-                        ) DAY
-                    )
-                ")
-            ]);
-
-        dd($this->getQueries($stockexp));
+        // dd($this->getQueries($stockexp));
         
         return view('material.stockExpiry.stockExpiry_excel',compact('stockexp'));
     }
