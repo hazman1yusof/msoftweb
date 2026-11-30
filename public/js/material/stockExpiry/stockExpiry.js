@@ -77,8 +77,8 @@ $(document).ready(function () {
 		},{
 			title:"Select Unit",
 			open: function(){
-				dept_from.urlParam.filterCol=['compcode'];//,'sector'
-				dept_from.urlParam.filterVal=['session.compcode'];//, 'session.unit'
+				// dept_from.urlParam.filterCol=['compcode'];//,'sector'
+				// dept_from.urlParam.filterVal=['session.compcode'];//, 'session.unit'
 			},
 			close: function(obj_){
 			},
@@ -120,8 +120,8 @@ $(document).ready(function () {
 		},{
 			title:"Select Unit",
 			open: function(){
-				dept_from.urlParam.filterCol=['compcode'];//,'sector'
-				dept_from.urlParam.filterVal=['session.compcode'];//, 'session.unit'
+				// dept_from.urlParam.filterCol=['compcode'];//,'sector'
+				// dept_from.urlParam.filterVal=['session.compcode'];//, 'session.unit'
 			},
 			close: function(obj_){
 			},

@@ -88,8 +88,27 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
                 ->whereBetween('e.unit',[$unit_from,$unit_to.'%'])
                 ->whereBetween('e.itemcode',[$item_from,$item_to.'%'])
                 ->whereBetween('e.expdate', [$datefr, $dateto])
-                ->orderBy('e.itemcode', 'ASC')
-                ->get();
+                ->orderBy('e.itemcode', 'ASC');
+                // ->get();
+
+                //i got idno,expdate expdate is null, table name is stockexp, i got 35875 rows, i want to assign expdate to each row randomly using laravel php and mysql as database
+
+        DB::table('material.stockexp')
+            ->where('compcode',session('compcode'))
+            ->where('year','2026')
+            ->whereNull('expdate')
+            ->update([
+                'expdate' => DB::raw("
+                    DATE_ADD(
+                        '2029-01-01',
+                        INTERVAL FLOOR(
+                            RAND() * DATEDIFF('2040-12-31', '2029-01-01')
+                        ) DAY
+                    )
+                ")
+            ]);
+
+        dd($this->getQueries($stockexp));
         
         return view('material.stockExpiry.stockExpiry_excel',compact('stockexp'));
     }
@@ -117,5 +136,10 @@ class stockExpiryExport implements FromView, WithEvents, WithColumnWidths
                 $event->sheet->getPageSetup()->setFitToHeight(0);
             },
         ];
+    }
+
+    public function getQueries($builder){
+        $addSlashes = str_replace('?', "'?'", $builder->toSql());
+        return vsprintf(str_replace('?', '%s', $addSlashes), $builder->getBindings());
     }
 }
