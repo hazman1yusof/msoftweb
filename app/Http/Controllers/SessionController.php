@@ -247,7 +247,7 @@ class SessionController extends Controller
                     
                 }else{
                     // pleae register at counter alert
-                    return redirect()->back()->withErrors('No passport / idnumber in Database, please register at the counter first');
+                    return redirect()->back()->withErrors('No passport / idnumber in Database, please register first');
                 }
             }
 
@@ -278,6 +278,109 @@ class SessionController extends Controller
                         'telno'    => $pat_mast_obj->telh,
                         'apptdate' => Carbon::now("Asia/Kuala_Lumpur")
                     ]);     
+
+            }else{
+                return redirect()->back()->withSuccess("You already registered today");
+            }
+
+            DB::commit();
+
+            return redirect()->back()->withSuccess("Thank you, you have succesfully pre-registered");
+
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            return response($e->getMessage(), 500);
+        }
+    }
+
+    public function qrcode_newpat(Request $request){
+
+        DB::beginTransaction();
+        
+        try {
+
+            $bgpic_ = DB::table('sysdb.sysparam')
+                            ->where('compcode','all')
+                            ->where('source','def')
+                            ->where('trantype','loginbg');
+
+            $compcode_def = '9B';
+            if($bgpic_->exists()){
+                $compcode_def = $bgpic_->first()->pvalue2;
+            }
+
+            if(empty($compcode_def)){
+                $compcode_def = '9B';
+            }
+            $source = 'HIS';
+            $trantype = 'MRN';
+
+            //1. get pvalue 1
+            $pvalue1 = DB::table('sysdb.sysparam')->select('pvalue1')
+                ->where('compcode',$compcode_def)
+                ->where('source', '=', $source)
+                ->where('trantype', '=', $trantype);
+
+            if(!$pvalue1->exists()){
+                throw new \Exception("Sysparam for source $source and trantype $trantype is not available");
+            }
+            
+            //2. add 1 into the value
+            
+            $pvalue1 = $pvalue1->lockForUpdate()->first();
+
+            $pvalue1 = intval($pvalue1->pvalue1) + 1;
+
+            //3. update the value
+            DB::table('sysdb.sysparam')
+                ->where('compcode',$compcode_def)
+                ->where('source', '=', $source)
+                ->where('trantype', '=', $trantype)
+                ->update(array('pvalue1' => $pvalue1));
+
+            //4. return pvalue1
+            $mrn = $pvalue1;
+
+            $array_insert = [
+                'MRN' => $mrn,
+                'Episno' => 0,
+                'compcode' => $compcode_def,
+                'adduser' => 'SYSTEM',
+                'adddate' => Carbon::now("Asia/Kuala_Lumpur"),
+                'recstatus' => 'A',
+                'Active' => 1,
+                'PatStatus' => 0,
+                'first_visit_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                'last_visit_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                'name' => $request->name,
+                'newic' => $request->newic,
+                'dob' => $request->dob, 
+                'telhp' => $request->telhp,
+            ];
+
+            DB::table("hisdb.pat_mast")
+                    ->insert($array_insert);
+
+            //check if date,mrn duplicate
+            $pre_episode = DB::table('hisdb.pre_episode')
+                                ->where('compcode',$compcode_def)
+                                ->where('mrn',$mrn)
+                                ->whereDate('adddate',Carbon::now("Asia/Kuala_Lumpur")->format('Y-m-d'));
+
+            if(!$pre_episode->exists()){
+                DB::table("hisdb.pre_episode")
+                    ->insert([
+                        "compcode" => $compcode_def,
+                        "mrn" => $mrn,
+                        "episno" => 0,
+                        "adddate" => Carbon::now("Asia/Kuala_Lumpur"),
+                        "adduser" => 'SYSTEM-QRCODE',
+                        'Newic'    => $request->newic,
+                        'Name'    => $request->name,
+                        'telhp'    => $request->telhp,
+                        'apptdate' => Carbon::now("Asia/Kuala_Lumpur")
+                    ]);
 
             }else{
                 return redirect()->back()->withSuccess("You already registered today");

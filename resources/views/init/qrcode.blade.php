@@ -40,17 +40,14 @@
             });
 
             var qrcode_myic = localStorage.getItem('qrcode_myic');
-            console.log(qrcode_myic)
             if(!qrcode_myic){
                 $('#button_').click(function(){
-                    console.log($('#ic').val());
                     localStorage.setItem('qrcode_myic', $('#ic').val());
                     $('#submit').click();
                 });
             }else{
-                $('#ic').val(qrcode_myic);
+                // $('#ic').val(qrcode_myic);
                 $('#button_').click(function(){
-                    console.log($('#ic').val());
                     localStorage.setItem('qrcode_myic', $('#ic').val());
                     $('#submit').click();
                 });
@@ -81,38 +78,66 @@
                                 @endforeach
                             </ul>
                         </div>
-                    @endif
-                    @if (Session::has('success'))
-                      <div class="alert alert-success">
-                        {{ Session::get('success') }}
-                      </div>
-                    @endif
-                    <form method="post" action="./qrcode">
-                        @csrf
-                        <div class="form-group" >
-                            <small for="select">Register Using: </small>
-                            <select class="form-control form-control" id="select" name="select">
-                              <option value="ic" selected="">I/C Number</option>
-                              <option value="idnumber">Passport/Others</option>
-                            </select>
-                        </div>
-                        <div class="form-group" id="icnumdiv">
-                            <small for="ic">I/C Number</small>
-                            <input type="text" class="@error('ic') is-invalid @enderror form-control" id="ic" name="ic" placeholder="e.g. 890128014381">
-                        </div>
+                        <form method="post" action="./qrcode_newpat">
+                            @csrf
+                            <div class="form-group">
+                                <small for="ic">Name</small>
+                                <input type="text" name="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <small for="ic">I/C Number</small>
+                                <input type="text" name="newic" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <small for="ic">Handphone</small>
+                                <input type="text" name="telhp" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <small for="ic">DOB</small>
+                                <input type="date" name="dob" class="form-control" required>
+                            </div>
+                            <!-- <div class="form-group">
+                                <small for="name">Name</small>
+                                <input type="text" class="@error('name') is-invalid @enderror form-control" id="name" name="name" placeholder="Name">
+                            </div> -->
+                            <button type="button" id="button_" class="form-control btn btn-outline-primary">Submit</button>
+                            <button type="submit" id="submit" style="display: none;">Submit</button>
+                        </form>
+                    @else
 
-                        
-                        <div class="form-group" id="idnumberdiv" style="display: none">
-                            <small for="idnumber">ID number</small>
-                            <input type="text" class="@error('idnumber') is-invalid @enderror form-control" id="idnumber" name="idnumber" placeholder="Other No.">
-                        </div>
-                        <!-- <div class="form-group">
-                            <small for="name">Name</small>
-                            <input type="text" class="@error('name') is-invalid @enderror form-control" id="name" name="name" placeholder="Name">
-                        </div> -->
-                        <button type="button" id="button_" class="form-control btn btn-outline-primary">Submit</button>
-                        <button type="submit" id="submit" style="display: none;">Submit</button>
-                    </form>
+                        @if (Session::has('success'))
+                          <div class="alert alert-success">
+                            {{ Session::get('success') }}
+                          </div>
+                        @endif
+                        <form method="post" action="./qrcode">
+                            @csrf
+                            <div class="form-group" >
+                                <small for="select">Register Using: </small>
+                                <select class="form-control form-control" id="select" name="select">
+                                  <option value="ic" selected="">I/C Number</option>
+                                  <option value="idnumber">Passport/Others</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="icnumdiv">
+                                <small for="ic">I/C Number</small>
+                                <input type="text" class="@error('ic') is-invalid @enderror form-control" id="ic" name="ic" placeholder="e.g. 890128014381">
+                            </div>
+
+                            
+                            <div class="form-group" id="idnumberdiv" style="display: none">
+                                <small for="idnumber">ID number</small>
+                                <input type="text" class="@error('idnumber') is-invalid @enderror form-control" id="idnumber" name="idnumber" placeholder="Other No.">
+                            </div>
+                            <!-- <div class="form-group">
+                                <small for="name">Name</small>
+                                <input type="text" class="@error('name') is-invalid @enderror form-control" id="name" name="name" placeholder="Name">
+                            </div> -->
+                            <button type="button" id="button_" class="form-control btn btn-outline-primary">Submit</button>
+                            <button type="submit" id="submit" style="display: none;">Submit</button>
+                        </form>
+
+                    @endif
               </div>
             </div>
             </div>

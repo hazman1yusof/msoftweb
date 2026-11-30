@@ -3057,6 +3057,21 @@ class PatmastController extends defaultController
         try {
 
             if($request->oper == 'add'){
+                $episode = DB::table("hisdb.episode")
+                                ->where('compcode',session('compcode'))
+                                ->where('mrn','=',$request->mrn)
+                                ->where('episno','=',$request->episno)
+                                ->first();
+
+                $patmast_data = DB::table("hisdb.pat_mast")
+                                ->where('compcode','=',session('compcode'))
+                                ->where('MRN','=',$request->mrn)
+                                ->first();
+
+                if($episode->admdoctor == $request->doctorcode){
+                    throw new \Exception("Doctor already exists");
+                }
+
                 $docalloc_obj = DB::table('hisdb.docalloc')
                             ->where('compcode','=',session('compcode'))
                             ->where('mrn','=',$request->mrn)
@@ -3085,6 +3100,108 @@ class PatmastController extends defaultController
                         'lastupdate'    =>  Carbon::now("Asia/Kuala_Lumpur"),
                         'lastuser'    =>  session('username')
                     ]);
+
+                //cari queue utk source que dgn trantype epistycode
+                $queue_obj = DB::table('sysdb.sysparam')
+                    ->where('compcode','=',session('compcode'))
+                    ->where('source','=','QUE')
+                    ->where('trantype','=',$episode->epistycode);
+
+                    //kalu xjumpe buat baru
+                if(!$queue_obj->exists()){
+                    DB::table('sysdb.sysparam')
+                        ->insert([
+                            'compcode' => session('compcode'),
+                            'source' => 'QUE',
+                            'trantype' => $episode->epistycode,
+                            'description' => $episode->epistycode.' Queue No.',
+                            'pvalue2' => Carbon::now("Asia/Kuala_Lumpur")->toDateString()
+                        ]);
+
+                    $queue_obj = DB::table('sysdb.sysparam')
+                        ->where('compcode','=',session('compcode'))
+                        ->where('source','=','QUE')
+                        ->where('trantype','=',$episode->epistycode);
+                }
+
+                $queue_data = $queue_obj->first();
+
+                    //ni start kosong balik bila hari baru
+                if($queue_data->pvalue2 != Carbon::now("Asia/Kuala_Lumpur")->toDateString()){
+                    $queue_obj
+                        ->update([
+                            'pvalue1' => 1,
+                            'pvalue2' => Carbon::now("Asia/Kuala_Lumpur")->toDateString()
+                        ]);
+                }
+
+                    //tambah satu dkt queue sysparam
+                $current_pvalue1 = intval($queue_data->pvalue1);
+                $queue_obj
+                    ->update([
+                        'pvalue1' => $current_pvalue1+1
+                    ]);
+
+                DB::table('hisdb.queue')
+                    ->insert([
+                        'AdmDoctor' => $request->doctorcode,
+                        'AttnDoctor' => $request->doctorcode,
+                        'BedType' => '',
+                        'Case_Code' => "MED",
+                        'CompCode' => session('compcode'),
+                        'Episno' => $request->episno,
+                        'EpisTyCode' => $episode->epistycode,
+                        'LastTime' => Carbon::now("Asia/Kuala_Lumpur")->toTimeString(),
+                        'Lastupdate' => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                        'Lastuser' => session('username'),
+                        'MRN' => $request->mrn,
+                        'Reg_Date' => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                        'Reg_Time' => Carbon::now("Asia/Kuala_Lumpur")->toDateTimeString(),
+                        'Bed' => '',
+                        'Room' => '',
+                        'QueueNo' => $current_pvalue1+1,
+                        'Deptcode' => 'ALL',
+                        'DOB' => $this->null_date($patmast_data->DOB),
+                        'NAME' => $patmast_data->Name,
+                        'Newic' => $patmast_data->Newic,
+                        'Oldic' => $patmast_data->Oldic,
+                        'Sex' => $patmast_data->Sex,
+                        'Religion' => $patmast_data->Religion,
+                        'RaceCode' => $patmast_data->RaceCode,
+                        'EpisStatus' => '',
+                        'chggroup' => $episode->billtype
+                    ]);
+
+                DB::table('hisdb.queue')
+                    ->insert([
+                        'AdmDoctor' => $request->doctorcode,
+                        'AttnDoctor' => $request->doctorcode,
+                        'BedType' => '',
+                        'Case_Code' => "MED",
+                        'CompCode' => session('compcode'),
+                        'Episno' => $request->episno,
+                        'EpisTyCode' => $episode->epistycode,
+                        'LastTime' => Carbon::now("Asia/Kuala_Lumpur")->toTimeString(),
+                        'Lastupdate' => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                        'Lastuser' => session('username'),
+                        'MRN' => $request->mrn,
+                        'Reg_Date' => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                        'Reg_Time' => Carbon::now("Asia/Kuala_Lumpur")->toDateTimeString(),
+                        'Bed' => '',
+                        'Room' => '',
+                        'QueueNo' => $current_pvalue1+1,
+                        'Deptcode' => 'SPEC',
+                        'DOB' => $this->null_date($patmast_data->DOB),
+                        'NAME' => $patmast_data->Name,
+                        'Newic' => $patmast_data->Newic,
+                        'Oldic' => $patmast_data->Oldic,
+                        'Sex' => $patmast_data->Sex,
+                        'Religion' => $patmast_data->Religion,
+                        'RaceCode' => $patmast_data->RaceCode,
+                        'EpisStatus' => '',
+                        'chggroup' => $episode->billtype
+                    ]);
+
             }else if($request->oper == 'edit'){
                 $docalloc_obj = DB::table('hisdb.docalloc')
                         ->where('compcode','=',session('compcode'))
@@ -3102,6 +3219,19 @@ class PatmastController extends defaultController
                         'lastuser'    =>  session('username'),
                         'computerid'    =>  session('computerid'),
                     ]);
+
+                    $queue_obj = DB::table('hisdb.queue')
+                            ->where('compcode','=',session('compcode'))
+                            ->where('mrn','=',$request->mrn)
+                            ->where('episno','=',$request->episno)
+                            ->where('AdmDoctor','=',$request->doctorcode);
+
+                    if($queue_obj->exists()){
+                        $queue_obj->update([
+                            'AdmDoctor'  =>  $request->doctorcode,
+                            'AttnDoctor'  =>  $request->doctorcode,
+                        ]);
+                    }
                 }
             }else{
                 throw new \Exception("Error happen");
@@ -4274,7 +4404,7 @@ class PatmastController extends defaultController
                                         ->where('pm.Active','=','1');
                     });
 
-        // dd($this->getQueries($table))
+        // dd($this->getQueries($table));
 
         //////////paginate/////////
         // $paginate = $table->paginate($request->rows);

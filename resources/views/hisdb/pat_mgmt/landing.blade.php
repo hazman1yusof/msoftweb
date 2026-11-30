@@ -235,7 +235,7 @@
 	                <thead>
 	                <tr>
 	                	<th data-column-id="idno" data-identifier="true" data-visible="false" data-width="0%"></th>
-	                	<th data-column-id="no" data-formatter="col_add" data-width="2%">#</th>
+	                	<th data-column-id="no" data-formatter="col_add" data-width="@if (request()->get('curpat') == 'true') {{'2%'}} @else {{'4%'}} @endif">#</th>
 	                    @if (request()->get('curpat') == 'true')
 	                    <!-- <th data-column-id="QueueNo" data-width="3%">Queue</th> -->
 	                    <th data-column-id="reg_date" data-formatter="col_reg" data-width="7%" >Reg Date</th>

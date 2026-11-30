@@ -507,7 +507,6 @@ $(document).ready(function () {
 
     $('#btn_call_pat').click(function(){
         var data = selrowData('#jqGrid');
-        console.log(data);
 
         if(data.length === 0){
             alert('select Patient first');

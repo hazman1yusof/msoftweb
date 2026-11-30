@@ -766,7 +766,7 @@ function comp_pat(mrn,episno){
     $.get( param.url+"?"+$.param(param), function( data ) {
         
     },'json').done(function(data) {
-        // $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_inpr_pat').removeClass('disabled');
         $('#btn_comp_pat').addClass('disabled');
 
         alert('Patient Completed!');
@@ -785,7 +785,7 @@ function inpr_pat(mrn,episno){
     $.get( param.url+"?"+$.param(param), function( data ) {
         
     },'json').done(function(data) {
-        // $('#btn_inpr_pat').addClass('disabled');
+        $('#btn_inpr_pat').addClass('disabled');
         $('#btn_comp_pat').removeClass('disabled');
 
         hide_allbtn(false);
@@ -802,7 +802,7 @@ function call_pat(mrn,episno){
     $.get( param.url+"?"+$.param(param), function( data ) {
         
     },'json').done(function(data) {
-        // $('#btn_inpr_pat').removeClass('disabled');
+        $('#btn_inpr_pat').removeClass('disabled');
         $('#btn_comp_pat').addClass('disabled');
 
         hide_allbtn(true);
