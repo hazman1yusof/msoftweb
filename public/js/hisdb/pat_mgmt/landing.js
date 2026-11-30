@@ -321,109 +321,111 @@ if(mr_flag == 0){
     });
 
     // grid.bootgrid("reload");
-}else if(mr_flag == 1){
-    var lastrowdata = getrow_bootgrid();
-    populate_patient(lastrowdata);
-
-    if($('#curpat').val() == 'true'){
-        if($('#epistycode').val() == 'OP'){
-            populate_wardMain(lastrowdata);
-
-            if($('#user_doctor').val() == '1'){
-                populate_triage_currpt(lastrowdata);
-                populate_antenatal(lastrowdata);
-                populate_paediatric(lastrowdata);
-                populate_nursingnote(lastrowdata);
-                populate_clientProgNote_currpt(lastrowdata);
-                populate_clientProgNoteRef_currpt(lastrowdata);
-                populate_requestFor_currpt(lastrowdata);
-                // populate_doctorNote_currpt(lastrowdata);
-                // populate_admHandover_currpt(lastrowdata);
-                // populate_dieteticCareNotes_currpt(lastrowdata);
-                // populate_dietOrder_currpt(lastrowdata);
-            }else if($('#user_nurse').val() == '1'){
-                populate_triage_currpt(lastrowdata);
-                populate_nursingnote(lastrowdata);
-                populate_clientProgNote_currpt(lastrowdata);
-                populate_clientProgNoteRef_currpt(lastrowdata);
-                populate_requestFor_currpt(lastrowdata);
-                // populate_doctorNote_currpt(lastrowdata);
-                // populate_admHandover_currpt(lastrowdata);
-                // populate_dieteticCareNotes_currpt(lastrowdata);
-                // populate_dietOrder_currpt(lastrowdata);
-            }
-            
-            if($('#user_billing').val() == '1'){
-                populate_ordcom_currpt(lastrowdata);
-            }
-            
-            if(lastrowdata.PatStatus == 1 ){
-                // populate_endConsult_currpt(lastrowdata);
-                populate_discharge_currpt(lastrowdata);
-            }
-
-            populate_discharge_currpt(lastrowdata);
-        }else if($('#epistycode').val() == 'IP' || $('#epistycode').val() == 'DP'){
-            populate_wardMain(lastrowdata);
-            populate_icdprocedure(lastrowdata);
-            
-            if($('#user_doctor').val() == '1'){
-                populate_triageED_currpt(lastrowdata);
-                populate_nursingActionPlan(lastrowdata);
-                populate_nursingnote(lastrowdata);
-                populate_antenatal(lastrowdata);
-                populate_clientProgNote_currpt(lastrowdata);
-                populate_clientProgNoteRef_currpt(lastrowdata);
-                populate_requestFor_currpt(lastrowdata);
-                // populate_triage_currpt(lastrowdata);
-                // populate_nursAssessment_currpt(lastrowdata);
-                // populate_header_getdata(lastrowdata);
-                // populate_invHeader_getdata(lastrowdata);
-                // populate_doctorNote_currpt(lastrowdata);
-                // populate_dieteticCareNotes_currpt(lastrowdata);
-                // populate_dietOrder_currpt(lastrowdata);
-            }else if($('#user_nurse').val() == '1'){
-                populate_triageED_currpt(lastrowdata);
-                populate_nursingActionPlan(lastrowdata);
-                populate_nursingnote(lastrowdata);
-                populate_clientProgNote_currpt(lastrowdata);
-                populate_clientProgNoteRef_currpt(lastrowdata);
-                populate_requestFor_currpt(lastrowdata);
-                // populate_triage_currpt(lastrowdata);
-                // populate_nursAssessment_currpt(lastrowdata);
-                // populate_header_getdata(lastrowdata);
-                // populate_invHeader_getdata(lastrowdata);
-                // populate_doctorNote_currpt(lastrowdata);
-                // populate_dieteticCareNotes_currpt(lastrowdata);
-                // populate_dietOrder_currpt(lastrowdata);
-            }
-            
-            if($('#user_billing').val() == '1'){
-                populate_ordcom_currpt(lastrowdata);
-            }
-            
-            populate_discharge_currpt(lastrowdata);
-            // if(lastrowdata.PatStatus == 1 ){
-            // }
-        }
-        
-        if(lastrowdata.pregnant == 1){
-            $('#antenatal_row,#jqGridAntenatal_c').show();
-            $('#nursing_row,#jqGridTriageInfo_c').hide();
-        }else{
-            $('#nursing_row,#jqGridTriageInfo_c').show();
-            $('#antenatal_row,#jqGridAntenatal_c').hide();
-        }
-        
-        // if((lastrowdata.ward == null || lastrowdata.ward == "") && (lastrowdata.bednum == null || lastrowdata.bednum == "")){
-        //     $('#progressnote_row,#jqGridProgress_c').hide();
-        // }else{
-        //     $('#progressnote_row,#jqGridProgress_c').show();
-        // }
-    }
 }
 
 $(document).ready(function() {
+    if(mr_flag == 1){
+        var lastrowdata = getrow_bootgrid();
+        populate_patient(lastrowdata);
+
+        if($('#curpat').val() == 'true'){
+            if($('#epistycode').val() == 'OP'){
+                populate_wardMain(lastrowdata);
+
+                if($('#user_doctor').val() == '1'){
+                    populate_triage_currpt(lastrowdata);
+                    populate_antenatal(lastrowdata);
+                    populate_paediatric(lastrowdata);
+                    populate_nursingnote(lastrowdata);
+                    populate_clientProgNote_currpt(lastrowdata);
+                    populate_clientProgNoteRef_currpt(lastrowdata);
+                    populate_requestFor_currpt(lastrowdata);
+                    // populate_doctorNote_currpt(lastrowdata);
+                    // populate_admHandover_currpt(lastrowdata);
+                    // populate_dieteticCareNotes_currpt(lastrowdata);
+                    // populate_dietOrder_currpt(lastrowdata);
+                }else if($('#user_nurse').val() == '1'){
+                    populate_triage_currpt(lastrowdata);
+                    populate_nursingnote(lastrowdata);
+                    populate_clientProgNote_currpt(lastrowdata);
+                    populate_clientProgNoteRef_currpt(lastrowdata);
+                    populate_requestFor_currpt(lastrowdata);
+                    // populate_doctorNote_currpt(lastrowdata);
+                    // populate_admHandover_currpt(lastrowdata);
+                    // populate_dieteticCareNotes_currpt(lastrowdata);
+                    // populate_dietOrder_currpt(lastrowdata);
+                }
+                
+                if($('#user_billing').val() == '1'){
+                    populate_ordcom_currpt(lastrowdata);
+                }
+                
+                if(lastrowdata.PatStatus == 1 ){
+                    // populate_endConsult_currpt(lastrowdata);
+                    populate_discharge_currpt(lastrowdata);
+                }
+
+                populate_discharge_currpt(lastrowdata);
+            }else if($('#epistycode').val() == 'IP' || $('#epistycode').val() == 'DP'){
+                populate_wardMain(lastrowdata);
+                populate_icdprocedure(lastrowdata);
+                
+                if($('#user_doctor').val() == '1'){
+                    populate_triageED_currpt(lastrowdata);
+                    populate_nursingActionPlan(lastrowdata);
+                    populate_nursingnote(lastrowdata);
+                    populate_antenatal(lastrowdata);
+                    populate_clientProgNote_currpt(lastrowdata);
+                    populate_clientProgNoteRef_currpt(lastrowdata);
+                    populate_requestFor_currpt(lastrowdata);
+                    // populate_triage_currpt(lastrowdata);
+                    // populate_nursAssessment_currpt(lastrowdata);
+                    // populate_header_getdata(lastrowdata);
+                    // populate_invHeader_getdata(lastrowdata);
+                    // populate_doctorNote_currpt(lastrowdata);
+                    // populate_dieteticCareNotes_currpt(lastrowdata);
+                    // populate_dietOrder_currpt(lastrowdata);
+                }else if($('#user_nurse').val() == '1'){
+                    populate_triageED_currpt(lastrowdata);
+                    populate_nursingActionPlan(lastrowdata);
+                    populate_nursingnote(lastrowdata);
+                    populate_clientProgNote_currpt(lastrowdata);
+                    populate_clientProgNoteRef_currpt(lastrowdata);
+                    populate_requestFor_currpt(lastrowdata);
+                    // populate_triage_currpt(lastrowdata);
+                    // populate_nursAssessment_currpt(lastrowdata);
+                    // populate_header_getdata(lastrowdata);
+                    // populate_invHeader_getdata(lastrowdata);
+                    // populate_doctorNote_currpt(lastrowdata);
+                    // populate_dieteticCareNotes_currpt(lastrowdata);
+                    // populate_dietOrder_currpt(lastrowdata);
+                }
+                
+                if($('#user_billing').val() == '1'){
+                    populate_ordcom_currpt(lastrowdata);
+                }
+                
+                populate_discharge_currpt(lastrowdata);
+                // if(lastrowdata.PatStatus == 1 ){
+                // }
+            }
+            
+            if(lastrowdata.pregnant == 1){
+                $('#antenatal_row,#jqGridAntenatal_c').show();
+                $('#nursing_row,#jqGridTriageInfo_c').hide();
+            }else{
+                $('#nursing_row,#jqGridTriageInfo_c').show();
+                $('#antenatal_row,#jqGridAntenatal_c').hide();
+            }
+            
+            // if((lastrowdata.ward == null || lastrowdata.ward == "") && (lastrowdata.bednum == null || lastrowdata.bednum == "")){
+            //     $('#progressnote_row,#jqGridProgress_c').hide();
+            // }else{
+            //     $('#progressnote_row,#jqGridProgress_c').show();
+            // }
+        }
+    }
+    
     stop_scroll_on();
 
     $('#tab_patient_info a:last').hide();    // hide Medical Info tab
