@@ -165,14 +165,14 @@ Route::get('/mmamaintenance/table','setup\mmamaintenanceController@table');
 Route::post('/mmamaintenance/form','setup\mmamaintenanceController@form');
 Route::post('/mmamaintenanceDetail/form','setup\mmamaintenanceDetailController@form');
 
-//// icd9-cm setup page ///
-Route::get('/icd9cmCat','setup\icd9cmCatController@show');
-Route::get('/icd9cmCat/table','setup\icd9cmCatController@table');
-Route::post('/icd9cmCat/form','setup\icd9cmCatController@form');
+//// icd-9cm setup page ///
+Route::get('/icd9cmCat','hisdb\icd9cmCatController@show');
+Route::get('/icd9cmCat/table','hisdb\icd9cmCatController@table');
+Route::post('/icd9cmCat/form','hisdb\icd9cmCatController@form');
 
-Route::get('/icd9cm','setup\icd9cmController@show');
-Route::get('/icd9cm/table','setup\icd9cmController@table');
-Route::post('/icd9cm/form','setup\icd9cmController@form');
+Route::get('/icd9cm','hisdb\icd9cmController@show');
+Route::get('/icd9cm/table','hisdb\icd9cmController@table');
+Route::post('/icd9cm/form','hisdb\icd9cmController@form');
 
 //// speciality setup page ///
 Route::get('/speciality','setup\SpecialityController@show');
