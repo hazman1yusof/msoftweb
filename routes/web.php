@@ -166,10 +166,6 @@ Route::post('/mmamaintenance/form','setup\mmamaintenanceController@form');
 Route::post('/mmamaintenanceDetail/form','setup\mmamaintenanceDetailController@form');
 
 //// icd-9cm setup page ///
-Route::get('/icd9cmCat','hisdb\icd9cmCatController@show');
-Route::get('/icd9cmCat/table','hisdb\icd9cmCatController@table');
-Route::post('/icd9cmCat/form','hisdb\icd9cmCatController@form');
-
 Route::get('/icd9cm','hisdb\icd9cmController@show');
 Route::get('/icd9cm/table','hisdb\icd9cmController@table');
 Route::post('/icd9cm/form','hisdb\icd9cmController@form');
