@@ -38,6 +38,9 @@ class ICDProcedureMRController extends defaultController
             case 'get_table_procedure':
                 return $this->get_table_procedure($request);
             
+            case 'get_table_mmamaster':
+                return $this->get_table_mmamaster($request);
+            
             default:
                 return 'error happen..';
         }
@@ -198,7 +201,7 @@ class ICDProcedureMRController extends defaultController
             //                 ->where('seq','=',$request->seq)
             //                 ->where('compcode','=',session('compcode'))
             //                 ->first();
-                            
+            
             // if($diagtab_diag->adduser !== session('username')){
             //     throw new \Exception("You are not authorized to delete this data.",500);
             // }else{
@@ -344,7 +347,7 @@ class ICDProcedureMRController extends defaultController
             //                 ->where('seq','=',$request->seq)
             //                 ->where('compcode','=',session('compcode'))
             //                 ->first();
-                            
+            
             // if($diagtab_diag->adduser !== session('username')){
             //     throw new \Exception("You are not authorized to delete this data.",500);
             // }else{
@@ -490,7 +493,7 @@ class ICDProcedureMRController extends defaultController
             //                 ->where('seq','=',$request->seq)
             //                 ->where('compcode','=',session('compcode'))
             //                 ->first();
-                            
+            
             // if($diagtab_diag->adduser !== session('username')){
             //     throw new \Exception("You are not authorized to delete this data.",500);
             // }else{
@@ -533,25 +536,25 @@ class ICDProcedureMRController extends defaultController
         
         try {
             
-            $diagtab_obj = DB::table('hisdb.diagtab')
-                            ->where('icdcode','=',$request->icdcode);
-                            // ->where('compcode','=',session('compcode'));
+            // $diagtab_obj = DB::table('hisdb.diagtab')
+            //                 ->where('icdcode','=',$request->icdcode);
+            //                 // ->where('compcode','=',session('compcode'));
             
-            if(!$diagtab_obj->exists()){
-                DB::table('hisdb.diagtab')
-                    ->insert([
-                        // 'compcode' => session('compcode'),
-                        'icdcode' => $request->icdcode,
-                        'type' => 'icd-11',
-                        'description' => $request->description,
-                        // 'recstatus' => 'ACTIVE',
-                        'adduser'  => session('username'),
-                        'adddate'  => Carbon::now("Asia/Kuala_Lumpur"),
-                        'lastuser'  => session('username'),
-                        'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-                        'computerid' => session('computerid'),
-                    ]);
-            }
+            // if(!$diagtab_obj->exists()){
+            //     DB::table('hisdb.diagtab')
+            //         ->insert([
+            //             // 'compcode' => session('compcode'),
+            //             'icdcode' => $request->icdcode,
+            //             'type' => 'icd-11',
+            //             'description' => $request->description,
+            //             // 'recstatus' => 'ACTIVE',
+            //             'adduser'  => session('username'),
+            //             'adddate'  => Carbon::now("Asia/Kuala_Lumpur"),
+            //             'lastuser'  => session('username'),
+            //             'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+            //             'computerid' => session('computerid'),
+            //         ]);
+            // }
             
             DB::table('hisdb.episdiag')
                 ->insert([
@@ -577,7 +580,7 @@ class ICDProcedureMRController extends defaultController
             return response($e->getMessage(), 500);
             
         }
-    
+        
     }
     
     public function edit_procedure(Request $request){
@@ -586,25 +589,25 @@ class ICDProcedureMRController extends defaultController
         
         try {
             
-            $diagtab_obj = DB::table('hisdb.diagtab')
-                            ->where('icdcode','=',$request->icdcode);
-                            // ->where('compcode','=',session('compcode'));
+            // $diagtab_obj = DB::table('hisdb.diagtab')
+            //                 ->where('icdcode','=',$request->icdcode);
+            //                 // ->where('compcode','=',session('compcode'));
             
-            if(!$diagtab_obj->exists()){
-                DB::table('hisdb.diagtab')
-                    ->insert([
-                        // 'compcode' => session('compcode'),
-                        'icdcode' => $request->icdcode,
-                        'type' => 'icd-11',
-                        'description' => $request->description,
-                        // 'recstatus' => 'ACTIVE',
-                        'adduser'  => session('username'),
-                        'adddate'  => Carbon::now("Asia/Kuala_Lumpur"),
-                        'lastuser'  => session('username'),
-                        'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
-                        'computerid' => session('computerid'),
-                    ]);
-            }
+            // if(!$diagtab_obj->exists()){
+            //     DB::table('hisdb.diagtab')
+            //         ->insert([
+            //             // 'compcode' => session('compcode'),
+            //             'icdcode' => $request->icdcode,
+            //             'type' => 'icd-11',
+            //             'description' => $request->description,
+            //             // 'recstatus' => 'ACTIVE',
+            //             'adduser'  => session('username'),
+            //             'adddate'  => Carbon::now("Asia/Kuala_Lumpur"),
+            //             'lastuser'  => session('username'),
+            //             'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+            //             'computerid' => session('computerid'),
+            //         ]);
+            // }
             
             DB::table('hisdb.episdiag')
                 ->where('seq','=',$request->seq)
@@ -636,7 +639,7 @@ class ICDProcedureMRController extends defaultController
             //                 ->where('seq','=',$request->seq)
             //                 ->where('compcode','=',session('compcode'))
             //                 ->first();
-                            
+            
             // if($diagtab_diag->adduser !== session('username')){
             //     throw new \Exception("You are not authorized to delete this data.",500);
             // }else{
@@ -758,8 +761,8 @@ class ICDProcedureMRController extends defaultController
     public function get_table_procedure(Request $request){
         
         $table = DB::table('hisdb.episdiag')
-                ->leftJoin('hisdb.diagtab', function($join) use ($request){
-                    $join = $join->on('diagtab.icdcode','=','episdiag.icdcode');
+                ->leftJoin('hisdb.mmamaster', function($join) use ($request){
+                    $join = $join->on('mmamaster.mmacode','=','episdiag.icdcode');
                 })
                 ->where('episdiag.mrn',$request->mrn)
                 ->where('episdiag.episno',$request->episno)
@@ -767,6 +770,54 @@ class ICDProcedureMRController extends defaultController
                 ->where('episdiag.recstatus',"ACTIVE");
         
         $table = $table->orderBy($request->sidx, $request->sord);
+        
+        //////////paginate//////////
+        $paginate = $table->paginate($request->rows);
+        
+        $responce = new stdClass();
+        $responce->page = $paginate->currentPage();
+        $responce->total = $paginate->lastPage();
+        $responce->records = $paginate->total();
+        $responce->rows = $paginate->items();
+        $responce->sql = $table->toSql();
+        $responce->sql_bind = $table->getBindings();
+        
+        return json_encode($responce);
+        
+    }
+    
+    public function get_table_mmamaster(Request $request){
+        
+        $table = DB::table('hisdb.mmamaster')
+                ->where('compcode','=',session('compcode'))
+                ->where('version','=',"ICD-9CM")
+                ->where('mmacode','LIKE',$request->mmagroupcode.'.%');
+        
+        $table = $table->orderBy($request->sidx, $request->sord);
+        
+        if(!empty($request->searchCol)){
+            if(!empty($request->fixPost)){
+                $searchCol_array = $this->fixPost3($request->searchCol);
+            }else{
+                $searchCol_array = $request->searchCol;
+            }
+            
+            $count = array_count_values($searchCol_array);
+            // dump($request->searchCol);
+            
+            foreach($count as $key => $value){
+                $occur_ar = $this->index_of_occurance($key,$searchCol_array);
+                
+                $table = $table->where(function ($table) use ($request,$searchCol_array,$occur_ar){
+                    foreach($searchCol_array as $key => $value){
+                        $found = array_search($key,$occur_ar);
+                        if($found !== false){
+                            $table->Where($searchCol_array[$key],'like',$request->searchVal[$key]);
+                        }
+                    }
+                });
+            }
+        }
         
         //////////paginate//////////
         $paginate = $table->paginate($request->rows);

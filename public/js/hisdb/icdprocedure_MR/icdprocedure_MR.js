@@ -74,6 +74,36 @@ var urlParam_ProcedureIcd = {
     episno: $('#episno_icdprocedure').val(),
 }
 
+////////////////////////////////////////parameter for jqGridMMAGroup url////////////////////////////////////////
+var urlParamMMAGroup = {
+    action: 'get_table_default',
+    url: 'util/get_table_default',
+    field: '',
+    table_name: 'hisdb.mmagroup',
+    table_id: 'idno',
+    filterCol: ['compcode'],
+    filterVal: ['session.compcode'],
+    sort_idno: true
+}
+
+////////////////////////////////////////parameter for jqGridMMAMaster url////////////////////////////////////////
+// var urlParamMMAMaster = {
+//     action: 'get_table_default',
+//     url: 'util/get_table_default',
+//     field: '',
+//     table_name: 'hisdb.mmamaster',
+//     table_id: 'idno',
+//     filterCol: ['compcode','version','mmagroup'],
+//     filterVal: ['session.compcode','ICD-9CM',''],
+//     sort_idno: true
+// }
+
+var urlParamMMAMaster = {
+    action: 'get_table_mmamaster',
+    url: './icdprocedure_MR/table',
+    mmagroupcode: '',
+}
+
 $(document).ready(function (){
     
     // $('.menu .item').tab();
@@ -123,6 +153,37 @@ $(document).ready(function (){
                 break;
         }
     });
+    
+    //////////////////////////////////////////ICDCodeDialog starts//////////////////////////////////////////
+    $("#ICDCodeDialog").dialog({
+        autoOpen: false,
+        width: 9/10 * $(window).width(),
+        modal: true,
+        open: function (){
+            refreshGrid("#jqGridMMAGroup",urlParamMMAGroup);
+            
+            // urlParamMMAMaster.filterVal[2] = selrowData("#jqGridMMAGroup").mmagroupcode;
+            // urlParamMMAMaster.mmagroupcode = selrowData("#jqGridMMAGroup").mmagroupcode;
+            // refreshGrid("#jqGridMMAMaster",urlParamMMAMaster);
+            
+            $("#jqGridMMAGroup").jqGrid('setGridWidth', Math.floor($("#jqGridMMAGroup_c")[0].offsetWidth-$("#jqGridMMAGroup_c")[0].offsetLeft-25));
+            $("#jqGridMMAMaster").jqGrid('setGridWidth', Math.floor($("#jqGridMMAMaster_c")[0].offsetWidth-$("#jqGridMMAMaster_c")[0].offsetLeft-25));
+            
+            populateSelect2('#jqGridMMAMaster','#searchForm');
+            searchClick2('#jqGridMMAMaster','#searchForm',urlParamMMAMaster);
+            parent_close_disabled(true);
+        },
+        close: function (event, ui){
+            $('#searchForm input[name=Stext]').val('');
+            parent_close_disabled(false);
+        },
+        buttons: [{
+            text: "Cancel", click: function (){
+                $(this).dialog('close');
+            }
+        }],
+    });
+    ///////////////////////////////////////////ICDCodeDialog ends///////////////////////////////////////////
     
     ////////////////////////////////////////parameter for saving url////////////////////////////////////////
     var addmore_jqgrid = {more:false,state:false,edit:false}
@@ -721,7 +782,16 @@ $(document).ready(function (){
             { label: 'mrn', name: 'mrn', hidden: true },
             { label: 'episno', name: 'episno', hidden: true },
             { label: 'seq', name: 'seq', width: 10, hidden: true, key: true },
-            { label: 'ICD Code', name: 'icdcode', width: 50, editable: true, editoptions: { readonly: 'readonly', style: 'background-color: #e9ecef; color: #495057; cursor: not-allowed;' } },
+            // { label: 'ICD Code', name: 'icdcode', width: 50, editable: true, editoptions: { readonly: 'readonly', style: 'background-color: #e9ecef; color: #495057; cursor: not-allowed;' } },
+            { label: 'ICD Code', name: 'icdcode', width: 50, classes: 'wrap', canSearch: true, editable: true, 
+                editrules: { required: true, custom: true, custom_func: cust_rules }, 
+                // formatter: showdetail, 
+                edittype: 'custom', 
+                editoptions: { 
+                    custom_element: icdcodeCustomEdit, 
+                    custom_value: galGridCustomValue 
+                }, 
+            },
             { label: 'Description', name: 'description', classes: 'wrap', width: 120, editable: true, edittype: "textarea", editoptions: { style: "width: -webkit-fill-available; background-color: #e9ecef; color: #495057; cursor: not-allowed;", rows: 5, readonly: 'readonly' } },
             { label: 'Entered by', name: 'adduser', width: 50, hidden: true },
             { label: 'Date', name: 'adddate', width: 50, hidden: true },
@@ -746,7 +816,7 @@ $(document).ready(function (){
             addmore_jqgrid.edit = addmore_jqgrid.more = false; // reset
         },
         ondblClickRow: function (rowid, iRow, iCol, e){
-            // $("#jqGridProcedure_iledit").click();
+            $("#jqGridProcedureIcd_iledit").click();
         },
     });
     
@@ -757,7 +827,14 @@ $(document).ready(function (){
             "_token": $("#csrf_token").val()
         },
         oneditfunc: function (rowid){
-            window.open('./icd11?callback_param=icdprocedure', '_blank');
+            // window.open('./icd11?callback_param=icdprocedure', '_blank');
+            
+            // dialog_icdcode.on();
+            
+            $("#icdcodeBtn").click(function (){
+                // console.log("test");
+                $("#ICDCodeDialog").dialog("open");
+            });
             
             $("#jqGridPagerDelete_ProcedureIcd,#jqGridPagerRefresh_ProcedureIcd").hide();
             
@@ -809,7 +886,12 @@ $(document).ready(function (){
             "_token": $("#csrf_token").val()
         },
         oneditfunc: function (rowid){
-            window.open('./icd11?callback_param=icdprocedure', '_blank');
+            // window.open('./icd11?callback_param=icdprocedure', '_blank');
+            
+            $("#icdcodeBtn").click(function (){
+                // console.log("test");
+                $("#ICDCodeDialog").dialog("open");
+            });
             
             $("#jqGridPagerDelete_ProcedureIcd,#jqGridPagerRefresh_ProcedureIcd").hide();
             
@@ -906,6 +988,246 @@ $(document).ready(function (){
         },
     });
     //////////////////////////////////////////////////end grid//////////////////////////////////////////////////
+    
+    ///////////////////////////////////////////////jqGridMMAGroup///////////////////////////////////////////////
+    $("#jqGridMMAGroup").jqGrid({
+        datatype: "local",
+        editurl: "./icdprocedure_MR/form",
+        colModel: [
+            { label: 'idno', name: 'idno', width: 10, hidden: true, key: true },
+            { label: 'compcode', name: 'compcode', width: 10, hidden: true },
+            { label: 'MMA Group Code', name: 'mmagroupcode', width: 30, classes: 'wrap', canSearch: true },
+            { label: 'Description', name: 'description', width: 100, classes: 'wrap', canSearch: true, checked: true, 
+                editoptions: { 
+                    style: "text-transform: uppercase" 
+                } 
+            },
+            { label: 'active', name: 'active', width: 40, hidden: true },
+            { label: 'adduser', name: 'adduser', width: 40, hidden: true },
+            { label: 'adddate', name: 'adddate', width: 50, hidden: true },
+            { label: 'lastuser', name: 'lastuser', width: 40, hidden: true },
+            { label: 'lastupdate', name: 'lastupdate', width: 50, hidden: true },
+        ],
+        autowidth: true,
+        multiSort: true,
+        sortname: 'idno',
+        sortorder: 'asc',
+        viewrecords: true,
+        loadonce: false,
+        width: 900,
+        height: 150,
+        rowNum: 30,
+        pager: "#jqGridPagerMMAGroup",
+        onSelectRow: function (rowid, selected){
+            // urlParamMMAMaster.filterVal[2] = selrowData("#jqGridMMAGroup").mmagroupcode;
+            urlParamMMAMaster.mmagroupcode = selrowData("#jqGridMMAGroup").mmagroupcode;
+            refreshGrid("#jqGridMMAMaster",urlParamMMAMaster);
+        },
+        loadComplete: function (){
+            if($('#jqGridMMAGroup').data('lastselrow') == 'none'){
+                $("#jqGridMMAGroup").setSelection($("#jqGridMMAGroup").getDataIDs()[0]);
+            }else{
+                $("#jqGridMMAGroup").setSelection($('#jqGridMMAGroup').data('lastselrow'));
+                $('#jqGridMMAGroup tr#' + $('#jqGridMMAGroup').data('lastselrow')).focus();
+            }
+        },
+        gridComplete: function (){
+            if($('#jqGridMMAGroup').jqGrid('getGridParam', 'reccount') > 0 ){
+                $("#jqGridMMAGroup").setSelection($("#jqGridMMAGroup").getDataIDs()[0]);
+            }
+            
+            $("#searchForm input[name=Stext]").focus();
+            fdl.set_array().reset();
+        },
+    });
+    
+    //////////////////////////////////////////////start grid pager//////////////////////////////////////////////
+    $("#jqGridMMAGroup").jqGrid('navGrid', '#jqGridPagerMMAGroup', {
+        view: false, edit: false, add: false, del: false, search: false,
+        beforeRefresh: function (){
+            refreshGrid("#jqGridMMAGroup",urlParamMMAGroup);
+        },
+    });
+    
+    ///////////////////////////////////////////////jqGridMMAMaster///////////////////////////////////////////////
+    $("#jqGridMMAMaster").jqGrid({
+        datatype: "local",
+        editurl: "./icdprocedure_MR/form",
+        colModel: [
+            { label: 'idno', name: 'idno', width: 10, hidden: true, key: true },
+            { label: 'compcode', name: 'compcode', width: 10, hidden: true },
+            { label: 'ICD-9CM', name: 'mmacode', width: 30, classes: 'wrap', canSearch: true },
+            { label: 'Description', name: 'description', width: 100, classes: 'wrap', canSearch: true, checked: true, 
+                editoptions: { 
+                    style: "text-transform: uppercase" 
+                } 
+            },
+            { label: 'version', name: 'version', width: 40, hidden: true },
+            { label: 'category', name: 'category', width: 40, hidden: true },
+            { label: 'active', name: 'active', width: 40, hidden: true },
+            { label: 'adduser', name: 'adduser', width: 40, hidden: true },
+            { label: 'adddate', name: 'adddate', width: 50, hidden: true },
+            { label: 'lastuser', name: 'lastuser', width: 40, hidden: true },
+            { label: 'lastupdate', name: 'lastupdate', width: 50, hidden: true },
+            { label: 'effdate', name: 'effdate', width: 40, hidden: true },
+            { label: 'mmagroup', name: 'mmagroup', width: 90, hidden: true },
+            { label: 'recstatus', name: 'recstatus', width: 90, hidden: true },
+        ],
+        autowidth: true,
+        multiSort: true,
+        sortname: 'idno',
+        sortorder: 'asc',
+        viewrecords: true,
+        loadonce: false,
+        width: 900,
+        height: 150,
+        rowNum: 30,
+        pager: "#jqGridPagerMMAMaster",
+        onSelectRow: function (rowid, selected){
+            
+        },
+        loadComplete: function (){
+            if($('#jqGridMMAMaster').data('lastselrow') == 'none'){
+                $("#jqGridMMAMaster").setSelection($("#jqGridMMAMaster").getDataIDs()[0]);
+            }else{
+                $("#jqGridMMAMaster").setSelection($('#jqGridMMAMaster').data('lastselrow'));
+                $('#jqGridMMAMaster tr#' + $('#jqGridMMAMaster').data('lastselrow')).focus();
+            }
+        },
+        ondblClickRow: function (rowid, iRow, iCol, e){
+            // 1. Get the double-clicked row data from #jqGridMMAMaster
+            var rowData = $(this).jqGrid('getRowData', rowid);
+            
+            // 2. Find the currently selected/editing row ID in #jqGridProcedureIcd
+            var targetRowId = $("#jqGridProcedureIcd").jqGrid('getGridParam', 'selrow');
+            
+            $("#ICDCodeDialog").dialog('close');
+            
+            if(targetRowId){
+                // 3. Populate the active inline-edit inputs for icdcode and description
+                // Note: Standard jqGrid inline edit inputs use the ID pattern: "#"+rowId+"_"+columnName
+                // $("#"+targetRowId+"_icdcode").val(rowData.mmacode).trigger('change');
+                $("#"+targetRowId+"_icdcode input").val(rowData.mmacode).trigger('change');
+                
+                $("#"+targetRowId+"_description").val(rowData.description);
+                
+                // 4. Focus to the description textarea
+                setTimeout(function (){
+                    $("#"+targetRowId+"_description").focus();
+                }, 100);
+            }
+        },
+        gridComplete: function (){
+            if($('#jqGridMMAMaster').jqGrid('getGridParam', 'reccount') > 0 ){
+                $("#jqGridMMAMaster").setSelection($("#jqGridMMAMaster").getDataIDs()[0]);
+            }
+            
+            $("#searchForm input[name=Stext]").focus();
+            fdl.set_array().reset();
+        },
+    });
+    
+    //////////////////////////////////////////////start grid pager//////////////////////////////////////////////
+    $("#jqGridMMAMaster").jqGrid('navGrid', '#jqGridPagerMMAMaster', {
+        view: false, edit: false, add: false, del: false, search: false,
+        beforeRefresh: function (){
+            refreshGrid("#jqGridMMAMaster",urlParamMMAMaster);
+        },
+    });
+    
+    ///////////////////////////////////////////formatter checkdetail///////////////////////////////////////////
+    function showdetail(cellvalue, options, rowObject){
+        var field, table, case_;
+        switch(options.colModel.name){
+            case 'icdcode': field=['mmacode','description'];table="hisdb.mmamaster";case_='icdcode';break;
+        }
+        var param = {action:'input_check',url:'util/get_value_default',table_name:table,field:field,value:cellvalue,filterCol:[field[0]],filterVal:[cellvalue]};
+        
+        fdl.get_array('CreditNoteAR',options,param,case_,cellvalue);
+        
+        if(cellvalue == null)cellvalue = " ";
+        return cellvalue;
+    }
+    
+    /////////////////////////////////////////////////cust_rules/////////////////////////////////////////////////
+    function cust_rules(value, name){
+        var temp = null;
+        switch(name){
+            case 'ICD Code': temp = $("#jqGridProcedureIcd input[name='icdcode']"); break;
+        }
+        if(temp == null) return [true,''];
+        return(temp.hasClass("error"))?[false,"Please enter valid "+name+" value"]:[true,''];
+    }
+    
+    /////////////////////////////////////////////////custom input/////////////////////////////////////////////////
+    function icdcodeCustomEdit(val, opt){
+        val = getEditVal(val);
+        return $('<div class="input-group"><input jqgrid="jqGridProcedureIcd" optid="'+opt.id+'" id="'+opt.id+'" name="icdcode" type="text" class="form-control input-sm" style="text-transform:uppercase" data-validation="required" value="' + val + '" style="z-index: 0"><a class="input-group-addon btn btn-primary" id="icdcodeBtn"><span class="fa fa-ellipsis-h"></span></a></div><span class="help-block"></span>');
+    }
+    
+    function galGridCustomValue(elem, operation, value){
+        if(operation == 'get'){
+            return $(elem).find("input").val();
+        }
+        else if(operation == 'set'){
+            $('input',elem).val(value);
+        }
+    }
+    
+    // var dialog_icdcode = new ordialog(
+    //     'icdcode', 'hisdb.mmagroup', "#jqGridProcedureIcd input[name='icdcode']", errorField,
+    //     {
+    //         colModel: [
+    //             { label: 'Group Code', name: 'mmagroupcode', width: 200, classes: 'pointer', canSearch: true, or_search: true },
+    //             { label: 'Description', name: 'description', width: 400, classes: 'pointer', canSearch: true, or_search: true, checked: true },
+    //         ],
+    //         urlParam: {
+    //             filterCol: ['compcode'],
+    //             filterVal: ['session.compcode']
+    //         },
+    //         ondblClickRow: function (event){
+    //             if(event.type == 'keydown'){
+    //                 var optid = $(event.currentTarget).get(0).getAttribute("optid");
+    //                 var id_optid = optid.substring(0,optid.search("_"));
+    //             }else{
+    //                 var optid = $(event.currentTarget).siblings("input[type='text']").get(0).getAttribute("optid");
+    //                 var id_optid = optid.substring(0,optid.search("_"));
+    //             }
+    //             $("#jqGridProcedureIcd #"+id_optid+"_description").focus().select();
+    //         },
+    //         loadComplete: function (data,obj){
+    //             var searchfor = $("#jqGridProcedureIcd input#"+obj.id_optid+"_icdcode").val()
+    //             var rows = data.rows;
+    //             var gridname = '#'+obj.gridname;
+                
+    //             if(searchfor != undefined && rows.length > 1 && obj.ontabbing){
+    //                 rows.forEach(function (e,i){
+    //                     if(e.mmagroupcode.toUpperCase() == searchfor.toUpperCase().trim()){
+    //                         let id = parseInt(i)+1;
+    //                         $(gridname+' tr#'+id).click();
+    //                         $(gridname+' tr#'+id).dblclick();
+    //                     }
+    //                 });
+    //             }
+    //         },
+    //         gridComplete: function (obj){
+    //             var gridname = '#'+obj.gridname;
+    //             if($(gridname).jqGrid('getDataIDs').length == 1 && obj.ontabbing){
+    //                 $(gridname+' tr#1').click();
+    //                 $(gridname+' tr#1').dblclick();
+    //             }else if($(gridname).jqGrid('getDataIDs').length == 0 && obj.ontabbing){
+    //                 $('#'+obj.dialogname).dialog('close');
+    //             }
+    //         }
+    //     }, {
+    //         title: "Select ICD Code",
+    //         open: function (){
+    //             dialog_icdcode.urlParam.filterCol = ['compcode'];
+    //             dialog_icdcode.urlParam.filterVal = ['session.compcode'];
+    //         }
+    //     },'urlParam','radio','tab'
+    // );
+    // dialog_icdcode.makedialog(false);
     
 });
 
