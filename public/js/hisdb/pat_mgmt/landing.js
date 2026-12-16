@@ -70,6 +70,10 @@ if(mr_flag == 0){
                             retval+="&nbsp;<a class='btn btn-xs btn-default'><img src='img/warded.png' width='16' title='In Patient'></a>";
                         }else if(row.PatStatus == 1 && row.q_epistycode=='OP'){
                             retval+="&nbsp;<a class='btn btn-xs btn-default'><img src='img/op.png' width='15' title='Out Patient'></a>";
+                        }else if(row.PatStatus == 1 && row.q_epistycode=='DP'){
+                            retval+="&nbsp;<a class='btn btn-xs btn-default'><img src='img/warded.png' width='16' title='Day Patient'></a>";
+                        }else if(row.PatStatus == 1 && row.q_epistycode=='OTC'){
+                            retval+="&nbsp;<a class='btn btn-xs btn-default'><img src='img/op.png' width='16' title='OTC'></a>";
                         }
                     }
                     return retval;
@@ -589,14 +593,14 @@ $(document).ready(function() {
                     { label: 'Name', name: 'Name' , width: 10, classes: 'wrap'},
                     { label: 'Newic', name: 'Newic', width: 10 },
                     { label: 'apptidno', name: 'apptidno', hidden: true},
-                    { label: 'Handphone', name: 'telhp' , width: 8},
-                    { label: 'Episode No.', name: 'episno', width: 8 },
-                    { label: 'Birth Date.', name: 'DOB', width: 8 },
-                    { label: 'Sex', name: 'sex', width: 5 },
-                    { label: 'Remark', name: 'remarks', width: 8 , classes: 'wrap'},
-                    { label: 'Status', name: 'episstatus', width: 8 },
+                    { label: 'Handphone', name: 'telhp' , width: 7},
+                    { label: 'Episno', name: 'episno', width: 3 },
+                    { label: 'Birth Date', name: 'DOB', width: 5 },
+                    { label: 'Sex', name: 'sex', width: 3 },
+                    { label: 'Remark', name: 'remarks', width: 10 , classes: 'wrap'},
+                    { label: 'Status', name: 'episstatus', width: 9 },
                     { label: 'Authorise', name: 'lastuser', width: 8 },
-                    { label: 'Info &nbsp;&nbsp;&nbsp;&nbsp; Type', name: 'action', width: 10, formatter:formataction , classes: 'td_nowhitespace'},
+                    { label: 'Info &nbsp;&nbsp;&nbsp;&nbsp; Type', name: 'action', width: 8, formatter:formataction , classes: 'td_nowhitespace'},
                     { label: 'idno', name: 'idno', hidden:true},
                 ],
                 autowidth: true,
