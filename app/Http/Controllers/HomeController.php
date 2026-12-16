@@ -382,6 +382,7 @@ class HomeController extends Controller
             $menu.="<li><a style='padding-left:9px;' title='Rehabilitation' class='clickable' programid='rehab' targetURL='rehab' >Rehabilitation</a></li>";
             $menu.="<li><a style='padding-left:9px;' title='Radiology' class='clickable' programid='radiology' targetURL='./radiology' >Radiology</a></li>";
             $menu.="<li><a style='padding-left:9px;' title='Laboratory' class='clickable' programid='laboratory' targetURL='./laboratory' >Laboratory</a></li>";
+            $menu.="<li><a style='padding-left:9px;' title='Pharmacy' class='clickable' programid='pharmacy' targetURL='./pharmacy' >Pharmacy</a></li>";
 
         // }
         return $menu;
