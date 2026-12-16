@@ -56,7 +56,7 @@ $(document).ready(function () {
 			{ label: 'auditno', name: 'auditno', hidden:true},
 		],
 		autowidth:true,
-        multiSort: true,
+        multiSort: false,
 		viewrecords: true,
 		loadonce:false,
 		sortname:'idno',

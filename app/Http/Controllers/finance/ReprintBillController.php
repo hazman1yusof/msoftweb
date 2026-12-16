@@ -111,10 +111,13 @@ class ReprintBillController extends defaultController
             $pieces = explode(", ", $request->sidx .' '. $request->sord);
             
             if(count($pieces)==1){
+                if($request->sidx == 'dbname'){
+                   $request->sidx = 'dm.name'; 
+                }
                 $table = $table->orderBy($request->sidx, $request->sord);
             }else{
                 foreach ($pieces as $key => $value) {
-                    $value_ = substr_replace($value,"db.",0,strpos($value,"_")+1);
+                    $value_ = substr_replace($value,"db.",0,$value);
                     $pieces_inside = explode(" ", $value_);
                     $table = $table->orderBy($pieces_inside[0], $pieces_inside[1]);
                 }
