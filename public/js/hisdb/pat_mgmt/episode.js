@@ -156,7 +156,22 @@ function get_epis_other_data(episno){
 }
 
 $('#outstand_alert_yes').click(function(){
-    $('#mdl_outstand_alert_auth').modal('show');
+    // $('#mdl_outstand_alert_auth').modal('show');
+    var obj_param={
+            action:'preepis_outstand',
+            url:'./pat_mast/table',
+            mrn:$('#mrn_episode').val(),
+            episno:$('#txt_epis_no').val(),
+        };
+
+    $.get( "pat_mast/table?"+$.param(obj_param), function( data ) {
+        
+    },'json').done(function(data) {
+        if(!$.isEmptyObject(data)){
+            alert(data.msg);
+            $('#outstand_alert_no').click();
+        }
+    });
 });
 
 $('#outstand_alert_auth').click(function(){

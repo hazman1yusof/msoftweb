@@ -586,14 +586,17 @@ $(document).ready(function() {
                 datatype: "local",
                 colModel: [
                     { label: 'MRN', name: 'mrn' , width: 5, formatter: padzero, unformat: unpadzero},
-                    { label: 'Name', name: 'Name' , width: 30},
-                    { label: 'Newic', name: 'Newic', width: 15 },
+                    { label: 'Name', name: 'Name' , width: 10, classes: 'wrap'},
+                    { label: 'Newic', name: 'Newic', width: 10 },
                     { label: 'apptidno', name: 'apptidno', hidden: true},
-                    { label: 'Handphone', name: 'telhp' , width: 10},
-                    { label: 'Episode No.', name: 'episno', width: 10 },
-                    { label: 'Birth Date.', name: 'DOB', width: 10 },
+                    { label: 'Handphone', name: 'telhp' , width: 8},
+                    { label: 'Episode No.', name: 'episno', width: 8 },
+                    { label: 'Birth Date.', name: 'DOB', width: 8 },
                     { label: 'Sex', name: 'sex', width: 5 },
-                    { label: 'Info &nbsp;&nbsp;&nbsp;&nbsp; Type', name: 'action', width: 12, formatter:formataction , classes: 'td_nowhitespace'},
+                    { label: 'Remark', name: 'remarks', width: 8 , classes: 'wrap'},
+                    { label: 'Status', name: 'episstatus', width: 8 },
+                    { label: 'Authorise', name: 'lastuser', width: 8 },
+                    { label: 'Info &nbsp;&nbsp;&nbsp;&nbsp; Type', name: 'action', width: 10, formatter:formataction , classes: 'td_nowhitespace'},
                     { label: 'idno', name: 'idno', hidden:true},
                 ],
                 autowidth: true,
@@ -652,6 +655,7 @@ $(document).ready(function() {
                 let apptidno = cellvalue.split(',')[2];
                 let idno = rowObject.idno;
                 let epistycode = $('#epistycode').val();
+                let episstatus = rowObject.episstatus;
 
                 let return_val = "";
 
@@ -667,9 +671,13 @@ $(document).ready(function() {
                 }
 
                 if(apptidno == 'null' || apptidno == ''){
-                    return_val+=`
-                        <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>&nbsp;`+epistycode+`&nbsp;</b></button>
-                    `;
+                    if(episstatus == 'PENDING APPROVAL' || episstatus == 'PENDING PAYMENT'){
+
+                    }else{
+                        return_val+=`
+                            <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>&nbsp;`+epistycode+`&nbsp;</b></button>
+                        `;
+                    }
                 }else{
                    return_val+=`
                         <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>`+epistycode+`</b></button>

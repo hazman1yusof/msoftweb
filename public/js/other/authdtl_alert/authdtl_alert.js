@@ -21,6 +21,7 @@ function get_authdtl_alert(){
 			populate_authdtl_alert_so(data.queueso);
 			populate_authdtl_alert_iv(data.queueiv);
 			populate_authdtl_alert_ivreq(data.ivreq);
+			populate_authdtl_alert_pre_episode(data.pre_episode);
 		}
 	});
 }
@@ -531,6 +532,38 @@ function populate_authdtl_alert_ivreq(data){
 	}
 }
 
+function populate_authdtl_alert_pre_episode(data){
+	if(data.length > 0){
+		var count = data.length;
+		var block_pr = `
+			<div class='col-md-3'>
+				<div class='panel panel-yellow'>
+					<div class='panel-heading top-h'>
+						<span>Pre-Episode Approval</span>
+					</div>
+					<div class='panel-heading no-br'>
+						<div class='row'>
+							<div class='col-xs-12'>`;
+								data.forEach(function(e,i){
+									block_pr += `<a onclick="authdtl_alert_click('preepis','`+e.idno+`')" class='dtl_a'><div><b>MRN:</b><span>`+e.mrn+`</span><b> Name: </b><span>`+e.Name+`</span></div></a>`;
+								})
+								
+			block_pr += `	</div>
+						</div>
+					</div>
+						<div class='panel-footer'>
+							<a onclick="authdtl_alert_click('preepis')">
+								<span class='pull-left'>`+count+` Episode to be APPROVED </span>
+								<span class='pull-right'><i class='fa fa-arrow-circle-right'></i></span>
+								<div class='clearfix'></div>
+							</a>
+						</div>
+				</div>
+			</div>`;
+			$('#authdtl_alert_div').append(block_pr);
+	}
+}
+
 function authdtl_alert_click(type,trantype,recno){
     let mql = window.matchMedia("(max-width: 768px)");
 	if(mql.matches){
@@ -576,6 +609,9 @@ function authdtl_alert_click(type,trantype,recno){
 			break;
 		case 'ivreq':
 			Menu.new_dialog('material_invtran_TUITUO','inventoryTransaction?scope=ALL&ttype=TUO','Inventory Transaction');
+			break;
+		case 'preepis':
+			Menu.new_dialog('hisdb_preepis','preepis_apprv','Pre-Episode Approved');
 			break;
 	}
 }

@@ -227,6 +227,7 @@ i.fa {
 								    <option value="PR">Purchase Request</option>
 								    <option value="PO">Purchase Order</option>
 								    <option value="IV">Inventory Transaction</option>
+								    <option value="preepis">Pre-Episode</option>
 								</select>
 							</div>
             </div>		

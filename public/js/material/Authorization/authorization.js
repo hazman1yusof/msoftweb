@@ -324,7 +324,7 @@ $("#jqGrid2").jqGrid({
 			 editable: true,
                  edittype: "select",
                  editoptions: {
-                     value: "PR:Purchase Request;PO:Purchase Order"
+                     value: "PR:Purchase Request;PO:Purchase Order;preepis:Pre-Episode"
                  }
 		},
 		{ label: 'Department', name: 'dtl_deptcode', width: 200, classes: 'wrap', canSearch: true, editable: true,

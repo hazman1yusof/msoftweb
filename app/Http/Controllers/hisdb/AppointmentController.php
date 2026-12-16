@@ -191,6 +191,7 @@ class AppointmentController extends defaultController
                     "admdoctor" => $request->doctor,
                     "adddate" => Carbon::now("Asia/Kuala_Lumpur"),
                     "adduser" => session('username'),
+                    'episstatus' => 'WAITING',
                     'Newic'    => $request->icnum,
                     'Name'    => $request->patname,
                     'telhp'    => $request->telhp,

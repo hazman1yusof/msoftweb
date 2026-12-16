@@ -444,6 +444,30 @@ class AuthorizationDtlController extends defaultController // DONT DELETE THIS C
                     ->get();
         // dd($this->getQueries($ivreq_posted));
 
+        $table_pre_episode = DB::table('hisdb.pre_episode as pre')
+                    ->select('pre.idno','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex','pre.remarks')
+                    ->where('pre.compcode',session('compcode'))
+                    ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"))
+                    ->whereIn('pre.episstatus',['PENDING APPROVAL','PENDING PAYMENT'])
+                    ->join('material.authdtl as adtl', function($join){
+                        $join = $join
+                            ->where('adtl.compcode',session('compcode'))
+                            ->where('adtl.authorid',session('username'))
+                            ->where('adtl.trantype','preepis')
+                            ->where('adtl.cando','ACTIVE');
+                            // ->where(function ($query) {
+                            //     $query->on('adtl.deptcode','qpo.deptcode')
+                            //           ->orWhere('adtl.deptcode', 'ALL');
+                            // });
+                    })
+                    ->join('hisdb.pat_mast as pm', function($join) use ($request){
+                        $join = $join->on('pm.mrn', '=', 'pre.MRN')
+                                        ->where('pm.compcode','=',session('compcode'))
+                                        ->where('pm.PatStatus','!=','1')
+                                        ->where('pm.Active','=','1');
+                    })
+                    ->get();
+
         $responce = new stdClass();
         $responce->queuepr = $queuepr;
         $responce->queueprv2 = $queuepr->groupBy('trantype');
@@ -458,6 +482,7 @@ class AuthorizationDtlController extends defaultController // DONT DELETE THIS C
         $responce->queueso = $queueso;
         $responce->queueiv = $queueiv;
         $responce->ivreq = $ivreq_posted;
+        $responce->pre_episode = $table_pre_episode;
 
         return json_encode($responce);
     }

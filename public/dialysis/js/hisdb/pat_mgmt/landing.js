@@ -455,6 +455,7 @@ $(document).ready(function() {
                     { label: 'Episode No.', name: 'pe_episno', width: 10 },
                     { label: 'Birth Date.', name: 'p_DOB', width: 10 },
                     { label: 'Sex', name: 'p_sex', width: 5 },
+                    { label: 'Remark', name: 'remark', width: 5 },
                     { label: 'Info &nbsp;&nbsp;&nbsp;&nbsp; Type', name: 'action', width: 12, formatter:formataction , classes: 'td_nowhitespace'},
                     { label: 'idno', name: 'pe_idno', hidden:true},
                 ],
@@ -512,6 +513,7 @@ $(document).ready(function() {
                 let episno = cellvalue.split(',')[1];
                 let apptidno = cellvalue.split(',')[2];
                 let idno = rowObject.pe_idno;
+                let remark = rowObject.remark;
 
                 let return_val = "";
 
@@ -527,9 +529,13 @@ $(document).ready(function() {
                 }
 
                 if(apptidno == 'null' || apptidno == ''){
-                    return_val+=`
-                        <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>&nbsp;WIN&nbsp;</b></button>
-                    `;
+                    if(remark == 'PENDING'){
+
+                    }else{
+                        return_val+=`
+                            <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>&nbsp;WIN&nbsp;</b></button>
+                        `;
+                    }
                 }else{
                    return_val+=`
                         <button title="Episode" type="button" class="btn btn-xs btn-danger btn-md command-episode preepis_epis" data-mrn=`+mrn+` data-idno=`+idno+` data-episno=`+episno+` data-apptidno=`+apptidno+`><b>APPT</b></button>

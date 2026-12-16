@@ -696,6 +696,8 @@ class ReceiptController extends defaultController
                         }
                     }
                 }
+
+                $this->check_preepis_paid($request,$invoice_first);
             }
             
             if($amt_paid > 0){
@@ -1144,7 +1146,43 @@ class ReceiptController extends defaultController
         $responce->glccode = $bank->glccode;
         $responce->glaccno = $bank->glaccno;
         return $responce;
-    }   
+    }
+
+    public function check_preepis_paid(Request $request, $invoice_first){
+        $invoice = DB::table('debtor.dbacthdr as db')
+                            ->join('hisdb.pre_episode as pre', function($join) use ($request){
+                                $join = $join->on('pre.MRN', '=', 'db.mrn')
+                                            ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"));
+                            })
+                            ->join('hisdb.pat_mast as pm', function($join) use ($request){
+                                $join = $join->on('pm.mrn', '=', 'pre.MRN')
+                                                ->where('pm.compcode','=',session('compcode'))
+                                                ->where('pm.PatStatus','!=','1')
+                                                ->where('pm.Active','=','1');
+                            })
+                            ->where('db.compcode',session('compcode'))
+                            ->where('db.source',$invoice_first->source)
+                            ->where('db.trantype',$invoice_first->trantype)
+                            ->where('db.mrn',$invoice_first->mrn);
+                            // ->where('db.auditno',$invoice_first->auditno);
+
+        if($invoice->exists()){
+            $invoice_sum = $invoice->sum('db.outamount');
+
+            if($invoice_sum <= 0){
+                DB::table('hisdb.pre_episode as pre')
+                    ->where('pre.compcode',session('compcode'))
+                    ->where('pre.MRN',$invoice_first->mrn)
+                    ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"))
+                    ->update([
+                        'episstatus' => 'PAID',
+                        'lastuser' => session('username'),
+                        'lastupdate' => Carbon::now("Asia/Kuala_Lumpur")
+                    ]);
+
+            }
+        }
+    }
 
 }
 

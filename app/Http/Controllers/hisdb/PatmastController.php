@@ -37,6 +37,14 @@ class PatmastController extends defaultController
                 return $this->chk_mykad_exist($request);
             case 'check_preepis_count':
                 return $this->check_preepis_count($request);
+            case 'preepis_outstand':
+                return $this->preepis_outstand($request);
+            case 'preepis_apprv_maintable':
+                return $this->preepis_apprv_maintable($request);
+            case 'preepis_approved':
+                return $this->preepis_approved($request);
+            case 'preepis_pending_payment':
+                return $this->preepis_pending_payment($request);
         }
     }
 
@@ -3865,10 +3873,9 @@ class PatmastController extends defaultController
     public function preepisode_table(Request $request){
 
         $table=DB::table('hisdb.pre_episode as pre')
-                    ->select('pre.idno','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
+                    ->select('pre.idno','pre.episstatus','pre.remarks','pre.lastuser','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
                     ->where('pre.compcode',session('compcode'))
                     ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"))
-
                     ->join('hisdb.pat_mast as pm', function($join) use ($request){
                         $join = $join->on('pm.mrn', '=', 'pre.MRN')
                                         ->where('pm.compcode','=',session('compcode'))
@@ -3897,7 +3904,7 @@ class PatmastController extends defaultController
     public function preepisode_epis(Request $request){
 
         $table=DB::table('hisdb.pre_episode as pre')
-                    ->select('pre.idno','pre.case_code','pre.admdoctor','pm.compcode','pm.Name','pm.MRN','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
+                    ->select('pre.idno','pre.episstatus','pre.case_code','pre.admdoctor','pm.compcode','pm.Name','pm.MRN','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
                     ->where('pre.compcode',session('compcode'))
                     ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur")->format('Y-m-d'))
                     ->where('pre.MRN',$request->mrn)
@@ -3921,7 +3928,7 @@ class PatmastController extends defaultController
     public function dosage_table(Request $request){
         
         $table=DB::table('hisdb.pre_episode as pre')
-                    ->select('pre.idno','pre.case_code','pre.admdoctor','pm.compcode','pm.Name','pm.MRN','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
+                    ->select('pre.idno','pre.episstatus','pre.case_code','pre.admdoctor','pm.compcode','pm.Name','pm.MRN','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex')
                     ->where('pre.compcode',session('compcode'))
                     ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur")->format('Y-m-d'))
                     ->where('pre.MRN',$request->mrn)
@@ -4484,5 +4491,128 @@ class PatmastController extends defaultController
         return $table_patm;
     }
 
+    public function preepis_outstand(Request $request){
+        $mrn = $request->mrn;
+        $responce = new stdClass();
 
+        $pat_mast = DB::table('hisdb.pat_mast')
+                    ->where('compcode',session('compcode'))
+                    ->where('Active','1')
+                    ->where('mrn','=', $mrn);
+
+        if($pat_mast->exists()){
+            $pat_mast_obj = $pat_mast->first();
+            
+        }else{
+            $responce->msg = 'Error: Patmast not exist or not active';
+            return json_encode($responce);
+        }
+
+        //check if date,mrn duplicate
+        $pre_episode = DB::table('hisdb.pre_episode')
+                            ->where('compcode',session('compcode'))
+                            ->where('mrn',$mrn)
+                            ->whereDate('adddate',Carbon::now("Asia/Kuala_Lumpur")->format('Y-m-d'));
+
+        if(!$pre_episode->exists()){
+            DB::table("hisdb.pre_episode")
+                ->insert([
+                    "compcode" => session('compcode'),
+                    "mrn" => $mrn,
+                    "episno" => 0,
+                    "adddate" => Carbon::now("Asia/Kuala_Lumpur"),
+                    "adduser" => 'SYSTEM-OUTSAND',
+                    'Newic'    => $pat_mast_obj->Newic,
+                    'Name'    => $pat_mast_obj->Name,
+                    'telhp'    => $pat_mast_obj->telhp,
+                    'telno'    => $pat_mast_obj->telh,
+                    'episstatus' => 'PENDING APPROVAL',
+                    'apptdate' => Carbon::now("Asia/Kuala_Lumpur")
+                ]);     
+
+        }
+
+        $responce->msg = 'This Patient in pending for Approval';
+        return json_encode($responce);
+    }
+
+    public function preepis_apprv(Request $request){
+        return view('hisdb.pat_mgmt.preepis_apprv');
+    }
+
+    public function preepis_apprv_maintable(Request $request){
+        $table=DB::table('hisdb.pre_episode as pre')
+                    ->select('pre.idno','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex','pre.episstatus','pre.remarks')
+                    ->where('pre.compcode',session('compcode'))
+                    ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"))
+                    ->whereIn('pre.episstatus',['PENDING APPROVAL','PENDING PAYMENT'])
+
+                    ->join('hisdb.pat_mast as pm', function($join) use ($request){
+                        $join = $join->on('pm.mrn', '=', 'pre.MRN')
+                                        ->where('pm.compcode','=',session('compcode'))
+                                        ->where('pm.PatStatus','!=','1')
+                                        ->where('pm.Active','=','1');
+                    });
+
+        // dd($this->getQueries($table))
+
+        //////////paginate/////////
+        $paginate = $table->paginate($request->rows);
+
+        $responce = new stdClass();
+        $responce->page = $paginate->currentPage();
+        $responce->total = $paginate->lastPage();
+        $responce->records = $paginate->total();
+        $responce->rows = $paginate->items();
+        $responce->sql = $table->toSql();
+        $responce->sql_bind = $table->getBindings();
+        $responce->sql_query = $this->getQueries($table);
+
+        return json_encode($responce);
+    }
+
+    public function preepis_approved(Request $request){
+        $var_idno = $request->var_idno;
+
+        foreach($var_idno as $idno) {
+            DB::table('hisdb.pre_episode')
+                    ->where('idno',$idno)
+                    ->where('compcode',session('compcode'))
+                    ->whereDate('adddate',Carbon::now("Asia/Kuala_Lumpur"))
+                    // ->where('remarks','PENDING')
+                    ->update([
+                        'episstatus' => 'APPROVED',
+                        'lastuser' => session('username'),
+                        'lastupdate' => Carbon::now("Asia/Kuala_Lumpur")
+                    ]);
+        }
+
+        $responce = new stdClass();
+        $responce->msg = 'SUCCESS';
+
+        return json_encode($responce);
+    }
+
+    public function preepis_pending_payment(Request $request){
+        $var_idno = $request->var_idno;
+
+        foreach($var_idno as $idno) {
+            DB::table('hisdb.pre_episode')
+                    ->where('idno',$idno)
+                    ->where('compcode',session('compcode'))
+                    ->whereDate('adddate',Carbon::now("Asia/Kuala_Lumpur"))
+                    // ->where('remarks','PENDING')
+                    ->update([
+                        'remarks' => $request->remarks,
+                        'episstatus' => 'PENDING PAYMENT',
+                        'lastuser' => session('username'),
+                        'lastupdate' => Carbon::now("Asia/Kuala_Lumpur")
+                    ]);
+        }
+
+        $responce = new stdClass();
+        $responce->msg = 'SUCCESS';
+
+        return json_encode($responce);
+    }
 }

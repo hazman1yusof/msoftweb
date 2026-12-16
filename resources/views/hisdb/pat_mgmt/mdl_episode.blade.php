@@ -1636,7 +1636,7 @@
             </div>
             <div class="modal-footer">
                 <button id="outstand_alert_yes" type="button" class="btn btn-primary" data-modal-target="#mdl_outstand_alert_auth">Yes</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
+                <button id="outstand_alert_no" type="button" class="btn btn-primary" data-dismiss="modal">No</button>
             </div>
         </div>
     </div>

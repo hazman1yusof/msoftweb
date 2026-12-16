@@ -276,6 +276,7 @@ class SessionController extends Controller
                         'Name'    => $pat_mast_obj->Name,
                         'telhp'    => $pat_mast_obj->telhp,
                         'telno'    => $pat_mast_obj->telh,
+                        'episstatus' => 'WAITING',
                         'apptdate' => Carbon::now("Asia/Kuala_Lumpur")
                     ]);     
 
@@ -382,6 +383,7 @@ class SessionController extends Controller
                         'Newic'    => $newic,
                         'Name'    => $request->name,
                         'telhp'    => $request->telhp,
+                        'episstatus' => 'WAITING',
                         'apptdate' => Carbon::now("Asia/Kuala_Lumpur")
                     ]);
 
