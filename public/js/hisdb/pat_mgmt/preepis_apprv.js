@@ -40,8 +40,8 @@ $(document).ready(function () {
             { label: 'Payer', name: 'payer' , width: 15, classes: 'wrap', hidden: true},
             { label: 'Newic', name: 'Newic', width: 10 },
             { label: 'apptidno', name: 'apptidno', hidden: true},
-            { label: 'Handphone', name: 'telhp' , width: 8},
-            { label: 'Episno', name: 'episno', width: 5 },
+            { label: 'Handphone', name: 'telhp' , width: 7},
+            { label: 'Episno', name: 'episno', width: 6 , formatter: pre_episode_episno},
             { label: 'Birth Date.', name: 'DOB', width: 8 },
             { label: 'Sex', name: 'sex', width: 5 },
             { label: 'Status', name: 'episstatus', width: 10 },
@@ -84,6 +84,10 @@ $(document).ready(function () {
 	});
 
 	refreshGrid("#jqGrid", urlParam);
+
+    function pre_episode_episno(cellvalue, options, rowObject){
+        return Number(cellvalue)+1;
+    }
 
 	$('#but_post_jq').click(function(){
 		var checked = $("input[name=checkbox_selection]:checked");

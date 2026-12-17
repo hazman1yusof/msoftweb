@@ -594,7 +594,7 @@ $(document).ready(function() {
                     { label: 'Newic', name: 'Newic', width: 10 },
                     { label: 'apptidno', name: 'apptidno', hidden: true},
                     { label: 'Handphone', name: 'telhp' , width: 7},
-                    { label: 'Episno', name: 'episno', width: 3 },
+                    { label: 'Episno', name: 'episno', width: 3 , formatter: pre_episode_episno},
                     { label: 'Birth Date', name: 'DOB', width: 5 },
                     { label: 'Sex', name: 'sex', width: 3 },
                     { label: 'Remark', name: 'remarks', width: 10 , classes: 'wrap'},
@@ -851,6 +851,10 @@ $(document).ready(function() {
 
             });
             
+        }
+
+        function pre_episode_episno(cellvalue, options, rowObject){
+            return Number(cellvalue)+1;
         }
     }
 
