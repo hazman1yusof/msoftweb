@@ -102,7 +102,7 @@
                         </button>
                         <button id="btn_inpr_pat" class="ui icon button disabled">
                             <i class="hourglass half icon"></i>
-                            <span id="spn_inpr_pat">In Progress</span>
+                            <span id="spn_inpr_pat">Prepared</span>
                         </button>
                         <button id="btn_call_pat" class="ui icon button">
                             <i class="bullhorn icon"></i>
