@@ -1795,6 +1795,11 @@ Route::get('/laboratory/table','rehab\laboratoryController@table');
 Route::post('/laboratory/form','rehab\laboratoryController@form');
 Route::get('/laboratory_iframe','rehab\laboratoryController@iframe');
 
+Route::get('/pharmacy','hisdb\PharmacyController@index');
+Route::get('/pharmacy/table','hisdb\PharmacyController@table');
+Route::post('/pharmacy/form','hisdb\PharmacyController@form');
+Route::get('/pharmacy_iframe','hisdb\PharmacyController@iframe');
+
 // Route::post('/ptcare_doctornote_transaction_save', "rehab\RehabController@transaction_save");
 
 //// Neurorobotic page ////

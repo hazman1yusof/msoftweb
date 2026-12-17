@@ -58,6 +58,7 @@ $(document).ready(function(){
 			$('a#ordcom_navtab_phar').tab('show');
 			refreshGrid('#jqGrid_phar',urlParam_phar,'add');
 			$("#jqGrid_phar").jqGrid('setGridWidth', Math.floor($("#jqGrid_ordcom_c")[0].offsetWidth-$("#jqGrid_ordcom_c")[0].offsetLeft-getrow_offset_()));
+			$('#ordcom_navtab_lab,#ordcom_navtab_disp,#ordcom_navtab_rad,#ordcom_navtab_dfee,#ordcom_navtab_phys,#ordcom_navtab_rehab,#ordcom_navtab_diet,#ordcom_navtab_pkg,#ordcom_navtab_oth').hide();
 		}else if($('#ordcom_phase').val() == '2.lab'){
 		    $('#ordcom_navtab_phar,#ordcom_navtab_disp,#ordcom_navtab_rad,#ordcom_navtab_dfee,#ordcom_navtab_phys,#ordcom_navtab_rehab,#ordcom_navtab_diet,#ordcom_navtab_pkg,#ordcom_navtab_oth').hide();
 
