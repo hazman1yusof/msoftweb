@@ -99,6 +99,10 @@ class ReprintBillController extends defaultController
                 $table = $table->Where(function ($table) use ($request) {
                     $table->Where('pm.'.$request->searchCol[0],'like',$request->searchVal[0]);
                 });
+            }else if($request->searchCol[0] == 'dbname'){
+                $table = $table->Where(function ($table) use ($request) {
+                    $table->Where('dm.name','like',$request->searchVal[0]);
+                });
             }else{
                 $table = $table->Where(function ($table) use ($request) {
                     $table->Where('db.'.$request->searchCol[0],'like',$request->searchVal[0]);
