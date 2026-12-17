@@ -132,7 +132,7 @@ class ARStatementListingExport implements FromView, WithEvents, WithColumnWidths
                                          ->where('dh.compcode', '=', session('compcode'))
                                          ->where('dh.recstatus', '=', 'POSTED');
                         })->leftJoin('hisdb.pat_mast as pm', function($join){
-                            $join = $join->on('pm.NewMrn', '=', 'dh.mrn')
+                            $join = $join->on('pm.mrn', '=', 'dh.mrn')
                                          // ->where('pm.NewMrn', '<>', '')
                                          ->where('pm.compcode', '=', session('compcode'));
                         })
@@ -165,7 +165,7 @@ class ARStatementListingExport implements FromView, WithEvents, WithColumnWidths
                                      ->where('db2.compcode', '=', session('compcode'));
                     })
                     ->leftJoin('hisdb.pat_mast as pm', function($join){
-                        $join = $join->on('pm.NewMrn', '=', 'db2.mrn')
+                        $join = $join->on('pm.mrn', '=', 'db2.mrn')
                                      // ->where('pm.NewMrn', '<>', '')
                                      ->where('pm.compcode', '=', session('compcode'));
                     })

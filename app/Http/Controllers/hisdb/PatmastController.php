@@ -4542,16 +4542,21 @@ class PatmastController extends defaultController
 
     public function preepis_apprv_maintable(Request $request){
         $table=DB::table('hisdb.pre_episode as pre')
-                    ->select('pre.idno','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex','pre.episstatus','pre.remarks')
+                    ->select('pre.idno','pm.compcode','pm.Name','pm.mrn','pm.episno','pre.apptidno','pm.Newic','pm.telhp','pm.telh','pm.DOB','pm.sex','pre.episstatus','pre.remarks','ep.payer')
                     ->where('pre.compcode',session('compcode'))
                     ->whereDate('pre.adddate',Carbon::now("Asia/Kuala_Lumpur"))
                     ->whereIn('pre.episstatus',['PENDING APPROVAL','PENDING PAYMENT'])
-
                     ->join('hisdb.pat_mast as pm', function($join) use ($request){
                         $join = $join->on('pm.mrn', '=', 'pre.MRN')
                                         ->where('pm.compcode','=',session('compcode'))
                                         ->where('pm.PatStatus','!=','1')
                                         ->where('pm.Active','=','1');
+                    })
+                    ->join('hisdb.episode as ep', function($join) use ($request){
+                        $join = $join->on('ep.mrn', '=', 'pre.MRN')
+                                        ->on('ep.episno', '=', 'pm.episno')
+                                        ->where('ep.compcode','=',session('compcode'))
+                                        ->where('ep.episactive','=','0');
                     });
 
         // dd($this->getQueries($table))

@@ -1658,6 +1658,7 @@ class OrdcomController extends defaultController
                 ]);
 
         $this->add_psno($chgmast->chggroup,$request->mrn,$request->episno);
+        $this->transfer_to_phar($request);
         
         $chargetrx_obj = db::table('hisdb.chargetrx')
                         ->where('compcode',session('compcode'))
@@ -6036,6 +6037,38 @@ class OrdcomController extends defaultController
                 // 'frequency' => ,
                 // 'addinstruction' => ,
             ]);
+    }
+
+    public function transfer_to_phar(Request $request){
+        $queue = DB::table('hisdb.queue')
+                    ->where('mrn','=',$request->mrn)
+                    ->where('episno','=',$request->episno)
+                    ->where('deptcode','=','PHAR');
+
+        DB::table('hisdb.queue')
+            ->where('compcode',session('compcode'))
+            ->where('mrn',$request->mrn)
+            ->where('episno',$request->episno)
+            ->where('deptcode','ALL')
+            ->update([
+                'bed6' => '2'
+            ]);
+
+        if(!$queue->exists()){
+            DB::table('hisdb.queue') 
+                ->insert([
+                    'compcode' => session('compcode'),
+                    'mrn' => $request->mrn,
+                    'episno' => $request->episno,
+                    'deptcode' =>'PHAR',
+                    'epistycode' => 'OP',
+                    'chggroup' => 'OP',
+                    'reg_date' => Carbon::now("Asia/Kuala_Lumpur"),
+                    'lastuser'  => session('username'),
+                    'lastupdate'  => Carbon::now("Asia/Kuala_Lumpur")->toDateString(),
+                    'bed6' => '2',
+                ]);
+        }
     }
 
     public function add_patmedication(Request $request){

@@ -1170,6 +1170,7 @@ function icon_value(row){
     var rad = ``;
     var rehab = ``;
     var ot = ``;
+    var phar = ``;
 
     switch(row.bed2){
         case '1': lab = `<span class="st1"><i data-lucide="circle-check" width="18" height="18" color="green" stroke-width="1.25"></i><small>lab</small></span>`;break;
@@ -1203,9 +1204,17 @@ function icon_value(row){
         default : ot = `<span class="st1"><i data-lucide="circle-minus" width="18" height="18" color="darkgrey" stroke-width="1.25"></i><small>ot</small></span>`;break;
     }
 
+    switch(row.bed6){
+        case '1': phar = `<span class="st1"><i data-lucide="circle-check" width="18" height="18" color="green" stroke-width="1.25"></i><small>phar</small></span>`;break;
+        case '2': phar = `<span class="st1"><i data-lucide="users-round" width="18" height="18" color="#6666ff" stroke-width="1.25"></i><small>phar</small></span>`;break;
+        case '3': phar = `<span class="st1"><i data-lucide="megaphone" width="18" height="18" color="red" stroke-width="1.25"></i><small>phar</small></span>`;break;
+        case '4': phar = `<span class="st1"><i data-lucide="hourglass" width="18" height="18" color="orange" stroke-width="1.25"></i><small>phar</small></span>`;break;
+        default : phar = `<span class="st1"><i data-lucide="circle-minus" width="18" height="18" color="darkgrey" stroke-width="1.25"></i><small>phar</small></span>`;break;
+    }
+
     if($("#epistycode").val() == 'IP'){
-        return `<div class='dv1'>`+lab+rad+rehab+ot+`</div>`;
+        return `<div class='dv1'>`+lab+rad+rehab+phar+ot+`</div>`;
     }else{
-        return `<div class='dv1'>`+lab+rad+rehab+`</div>`;
+        return `<div class='dv1'>`+lab+rad+rehab+phar+`</div>`;
     }
 }

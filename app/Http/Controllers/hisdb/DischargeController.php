@@ -140,6 +140,10 @@ class DischargeController extends defaultController
                         ->where('mrn','=',$request->mrn)
                         ->where('episno','=',$request->episno);
 
+        $pre_episode = DB::table('hisdb.pre_episode')
+                        ->where('compcode','=',session('compcode'))
+                        ->where('mrn','=',$request->mrn);
+
         // try {
 
             // if($pat_mast->exists() && $episode->exists() && $queue->exists()){
@@ -186,6 +190,14 @@ class DischargeController extends defaultController
                         ->where('deptcode','=','ALL')
                         ->where('mrn','=',$request->mrn)
                         ->where('episno','=',$request->episno)
+                        ->update(['compcode' => 'xx']);
+            }
+
+            if($pre_episode->exists()){
+                DB::table('hisdb.pre_episode')
+                        ->where('compcode','=',session('compcode'))
+                        ->where('mrn','=',$request->mrn)
+                        // ->where('episno','=',$request->episno)
                         ->update(['compcode' => 'xx']);
             }
 
