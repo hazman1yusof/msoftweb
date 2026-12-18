@@ -129,7 +129,7 @@ class ARStatementListingExportV2 implements FromView, WithEvents, WithColumnWidt
                         //     $join = $join->on('dt.debtortycode', '=', 'dm.debtortype')
                         //                  ->where('dt.compcode', '=', session('compcode'));
                         // })
-                        ->join('debtor.dbacthdr as dh', function($join) use ($date){
+                        ->join('debtor.dbacthdr as dh', function($join) use ($date,$firstDay){
                             $join = $join->on('dh.debtorcode', '=', 'dm.debtorcode')
                                          // ->where('dh.auditno', '5213940')
                                          // ->whereDate('dh.posteddate', '<=', $date)
