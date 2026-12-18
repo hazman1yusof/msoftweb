@@ -71,16 +71,16 @@ $(document).ready(function () {
     $('input:radio[name=epistype]').on('change',function(){
         let epistype1  = $('input:radio[name=epistype]:checked').val();
         if(epistype1 == 'OP') {
-            urlParam.filterVal[1] = ['OP'];
+            urlParam.filterVal[1]='OP';
             refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'IP'){
-            urlParam.filterVal[1] = ['IP'];
+            urlParam.filterVal[1]='IP';
             refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'DP'){
-            urlParam.filterVal[1] = ['DP'];
+            urlParam.filterVal[1]='DP';
             refreshGrid("#jqGrid", urlParam);
         }else{
-            urlParam.filterVal[1] = ['OTC'];
+            urlParam.filterVal[1]='OTC';
             refreshGrid("#jqGrid", urlParam);
         }
 		
