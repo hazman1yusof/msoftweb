@@ -8,7 +8,8 @@ use stdClass;
 use DB;
 use DateTime;
 use Carbon\Carbon;
-use App\Exports\ARStatementListingExport;
+// use App\Exports\ARStatementListingExport;
+use App\Exports\ARStatementListingExportV2;
 use Maatwebsite\Excel\Facades\Excel;
 
 class arenquiryController extends defaultController
@@ -1476,7 +1477,8 @@ class arenquiryController extends defaultController
     }
     
     public function showExcel(Request $request){
-        return Excel::download(new ARStatementListingExport($request->debtorcode_from,$request->debtorcode_to,$request->datefr,$request->dateto), 'ARStatementListingExport.xlsx');
+        // return Excel::download(new ARStatementListingExport($request->debtorcode_from,$request->debtorcode_to,$request->datefr,$request->dateto), 'ARStatementListingExport.xlsx'); lama
+        return Excel::download(new ARStatementListingExportV2($request->debtorcode_from,$request->debtorcode_to,$request->datefr,$request->dateto), 'ARStatementListingExport.xlsx');
     }
     
     public function showpdf_xxx(Request $request){
