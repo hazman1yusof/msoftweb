@@ -65,8 +65,27 @@ $(document).ready(function () {
     var urlParam = {
         action: 'get_table_doctornote',
         url: './pharmacy/table',
-        filterVal: [moment().format("YYYY-MM-DD")]
+        filterVal: [moment().format("YYYY-MM-DD"),$('input:radio[name=epistype]:checked').val()]
     }
+
+    $('input:radio[name=epistype]').on('change',function(){
+        let epistype1  = $('input:radio[name=epistype]:checked').val();
+        if(epistype1 == 'OP') {
+            urlParam.filterVal[1] = ['OP'];
+            refreshGrid("#jqGrid", urlParam);
+        }else if(epistype1 == 'IP'){
+            urlParam.filterVal[1] = ['IP'];
+            refreshGrid("#jqGrid", urlParam);
+        }else if(epistype1 == 'DP'){
+            urlParam.filterVal[1] = ['DP'];
+            refreshGrid("#jqGrid", urlParam);
+        }else{
+            urlParam.filterVal[1] = ['OTC'];
+            refreshGrid("#jqGrid", urlParam);
+        }
+		
+        console.log(epistype1);
+    });
     
     var istablet = $(window).width() <= 1024;
     // istablet =  true;
@@ -194,6 +213,7 @@ $(document).ready(function () {
                 { label: 'MRN', name: 'MRN', width: 85, formatter: padzero, unformat: unpadzero, checked: true },
                 { label: 'Epis. No', name: 'Episno', align: 'right', hidden: true },
                 { label: 'Time', name: 'reg_time', width: 85, formatter: timeFormatter, unformat: timeUNFormatter},
+                { label: 'Epistype', name: 'epistycode', width: 68, classes: 'wrap' },
                 { label: 'Name', name: 'Name', width: 150, classes: 'wrap' },
                 { label: 'Payer', name: 'payer', width: 150, classes: 'wrap', formatter: formatterpayer },
                 { label: 'Dept', name: 'regdept', width: 60 },
