@@ -74,6 +74,29 @@
                 </div>
                 
                 <h2 class="h2">Patient List</h2>
+                <div class="sixteen wide column centered grid">
+                    <div class="inline fields">
+                        <div class="field">
+                            <div class="ui radio checkbox" style="padding: 10px 14px 0px 14px;">
+                                <input type="radio" checked="checked" name="epistype" value="IP" id="epistype_ip">
+                                <label for="epistype_ip">In-Patient (IP)</label>
+                            </div>
+                            <div class="ui radio checkbox">
+                                <input type="radio" name="epistype" value="OP" id="epistype_op">
+                                <label for="epistype_op">Out-Patient (OP)</label>
+                            </div>
+                            <div class="ui radio checkbox" style="padding: 14px 14px 0px 14px;">
+                                <input type="radio" name="epistype" value="DP" id="epistype_dp">
+                                <label for="epistype_dp">Day Patient (DP)</label>
+                            </div>
+                            <div class="ui radio checkbox">
+                                <input type="radio" name="epistype" value="OTC" id="epistype_otc">
+                                <label for="epistype_otc">OTC</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
                 <table id="jqGrid" class="table table-striped"></table>
                 <div id="jqGridPager"></div>
                 <a class="ui grey label left floated" style="margin-top: 8px;" id="refresh_main">
