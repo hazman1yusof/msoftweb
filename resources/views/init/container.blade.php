@@ -74,6 +74,9 @@
 				</ul>
 				@else
 				<ul class="nav navbar-nav navbar-right" style="margin-top: 8px;color: #999">
+				<a type="button" class="btn btn-default btn_refresh_authdtl_main" aria-label="Left Align" style="margin-left: 10px;">
+				  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+				</a>
 					<li><h4 style="font-size: 15px">&nbsp;Unit :&nbsp;</h4></li>
 					<li>
 						<select class="form-control" id="session_unit" readonly>

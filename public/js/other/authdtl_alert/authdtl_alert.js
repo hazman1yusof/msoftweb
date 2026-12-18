@@ -1,5 +1,9 @@
 $(document).ready(function(){
 	get_authdtl_alert();
+
+	$('a.btn_refresh_authdtl_main').click(function(){
+		get_authdtl_alert();
+	});
 });
 
 function get_authdtl_alert(){
@@ -65,6 +69,9 @@ function populate_authdtl_alert_pr(data,datav2){
 				<div class='panel panel-green'>
 					<div class='panel-heading top-h'>
 						<span>Purchase Request</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>
@@ -128,6 +135,9 @@ function populate_authdtl_alert_po(data,datav2){
 				<div class='panel panel-yellow'>
 					<div class='panel-heading top-h'>
 						<span>Purchase Order</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>
@@ -191,6 +201,9 @@ function populate_authdtl_alert_pv(data,datav2){
 				<div class='panel panel-teal'>
 					<div class='panel-heading top-h'>
 						<span>Payment Voucher</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>
@@ -254,6 +267,9 @@ function populate_authdtl_alert_dp(data,datav2){
 				<div class='panel panel-teal'>
 					<div class='panel-heading top-h'>
 						<span>Direct Payment</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>
@@ -317,6 +333,9 @@ function populate_authdtl_alert_pd(data,datav2){
 				<div class='panel panel-grey'>
 					<div class='panel-heading top-h'>
 						<span>Payment Deposit</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>
@@ -540,6 +559,9 @@ function populate_authdtl_alert_pre_episode(data){
 				<div class='panel panel-yellow'>
 					<div class='panel-heading top-h'>
 						<span>Pre-Episode Approval</span>
+						<a type="button" class="btn btn-default btn_refresh_authdtl" aria-label="Left Align" onclick="get_authdtl_alert()">
+						  <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+						</a>
 					</div>
 					<div class='panel-heading no-br'>
 						<div class='row'>

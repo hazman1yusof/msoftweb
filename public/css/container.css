@@ -342,3 +342,11 @@ div#authdtl_alert_div{
 .carousel-control.left, .carousel-control.right{
 	background-image: none !important;
 }
+
+.btn_refresh_authdtl{
+	padding: 0px;
+  background: none;
+  border: none;
+  color: white;
+  float: right;
+}
