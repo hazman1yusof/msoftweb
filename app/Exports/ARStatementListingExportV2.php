@@ -97,7 +97,7 @@ class ARStatementListingExportV2 implements FromView, WithEvents, WithColumnWidt
             'A' => 15,
             'B' => 15,
             'C' => 15,
-            'D' => 15,
+            'D' => 20,
             'E' => 30,
             'F' => 15,
             'G' => 15,

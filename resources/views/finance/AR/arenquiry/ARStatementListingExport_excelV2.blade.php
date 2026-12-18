@@ -68,11 +68,8 @@
             <td style="font-weight: bold;text-align: left">REMARK</td>
             <td style="font-weight: bold;text-align: left">DEBIT</td>
             <td style="font-weight: bold;text-align: left">CREDIT</td>
-            <td style="font-weight: bold;text-align: right">BALANCE AMOUNT</td>
-            <td style="font-weight: bold;text-align: right">TOTAL</td>
+            <td style="font-weight: bold;text-align: right">BALANCE</td>
             <td style="font-weight: bold;text-align: left">UNIT</td>
-            <td style="font-weight: bold;text-align: left">REFERENCE</td>
-            <td style="font-weight: bold;text-align: left">POLIKLINIK</td>
         </tr>
         <tr></tr>
         @php($totalAmount = 0)
@@ -87,10 +84,8 @@
                     <td data-format="@">{{$rc_main->db1_recptno}}</td>
                     <td data-format="0">{{$rc_main->db1_amount}}</td>
                     <td data-format="0"></td>
-                    <td data-format="0" style="text-align: right">{{$rc_main->db1_amount}}</td>
                     <td data-format="0" style="text-align: right">{{$totalAmount}}</td>
                     <td>{{$rc_main->db1_unit}}</td>
-                    <td data-format="0">{{$rc_main->db1_reference}}</td>
                 </tr>
                 @foreach($db_rc as $rc_obj)
                     @if($rc_obj->db1_auditno == $rc_main->db1_auditno)
@@ -103,15 +98,12 @@
                             <td data-format="0">{{$rc_obj->pm_name}}</td>
                             <td data-format="0"></td>
                             <td data-format="0">{{$rc_main->db1_amount}}</td>
-                            <td data-format="0" style="text-align: right">-{{$rc_obj->da_allocamount}}</td>
                             <td data-format="0" style="text-align: right">{{$totalAmount}}</td>
                             @if(strtoupper($rc_obj->db2_unit) == 'POLIS15')
                             <td>POLIKLINIK</td>
                             @else
                             <td>{{$rc_obj->db2_unit}}</td>
                             @endif
-                            <td data-format="0">{{$rc_obj->db2_reference}}</td>
-                            <td>{{$rc_obj->db2_tillcode}}</td>
                         </tr>
                     @endif
                 @endforeach
@@ -139,11 +131,9 @@
                     @php($totalAmount += $db_obj->amount_dr)
                     <td data-format="0" style="text-align: right">{{$db_obj->amount_dr}}</td>
                     <td data-format="0" style="text-align: right"></td>
-                    <td data-format="0" style="text-align: right">{{$db_obj->amount_dr}}</td>
                 @else
                     @php($totalAmount += $db_obj->amount_cr)
                     <td data-format="0" style="text-align: right"></td>
-                    <td data-format="0" style="text-align: right">{{$db_obj->amount_cr}}</td>
                     <td data-format="0" style="text-align: right">{{$db_obj->amount_cr}}</td>
                 @endif
                 <td style="text-align: right">{{$totalAmount}}</td>
@@ -151,16 +141,6 @@
                 <td>POLIKLINIK</td>
                 @else
                 <td>{{$db_obj->unit}}</td>
-                @endif
-
-                @if(is_numeric($db_obj->real_reference))
-                <td  data-format="0">{{$db_obj->real_reference}}</td>
-                @else
-                <td  data-format="@">{{$db_obj->real_reference}}</td>
-                @endif
-                
-                @if($db_obj->trantype == 'IN')
-                <td>{{$db_obj->tillcode}}</td>
                 @endif
             </tr>
             @endif
