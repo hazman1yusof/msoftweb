@@ -883,7 +883,6 @@ $(document).ready(function () {
 	
 	$('.nav-tabs a').on('shown.bs.tab', function(e){
 		tabform=$(this).attr('form');
-		rdonly(tabform);
 		handleAmount();
 		// mycurrency.formatOnBlur();
 		$('#dbacthdr_paytype').val(tabform);
@@ -917,6 +916,7 @@ $(document).ready(function () {
 		$("#g_paymodecard").jqGrid ('setGridWidth', $("#g_paymodecard_c")[0].clientWidth);
 		$("#g_paymodebank").jqGrid ('setGridWidth', $("#g_paymodebank_c")[0].clientWidth);
 		$("#g_forex").jqGrid ('setGridWidth', $("#g_forex_c")[0].clientWidth);
+		rdonly(tabform);
 	});
 	
 	$("#dialogForm")
