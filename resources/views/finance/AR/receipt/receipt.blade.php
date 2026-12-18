@@ -370,7 +370,7 @@
 							<div class="form-group">
 								<label class="control-label col-md-2" for="dbacthdr_RCCASHbalance">Cash Balance</label> 
 						  		<div class='col-md-4'> 
-									<input id="dbacthdr_RCCASHbalance" name="dbacthdr_RCCASHbalance" type="text" class="form-control input-sm" value="0.00">
+									<input id="dbacthdr_RCCASHbalance" name="dbacthdr_RCCASHbalance" type="text" class="form-control input-sm" value="0.00" rdonly>
 								</div>
 
 								<label class="control-label col-md-2" for="dbacthdr_RCFinalbalance">Outstanding Balance</label> 
