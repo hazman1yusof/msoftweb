@@ -78,7 +78,11 @@
                     <div class="inline fields">
                         <div class="field">
                             <div class="ui radio checkbox" style="padding: 10px 14px 0px 14px;">
-                                <input type="radio" checked="checked" name="epistype" value="IP" id="epistype_ip">
+                                <input type="radio" checked="checked" name="epistype" value="ALL" id="epistype_all">
+                                <label for="epistype_all">All</label>
+                            </div>
+                            <div class="ui radio checkbox">
+                                <input type="radio" name="epistype" value="IP" id="epistype_ip">
                                 <label for="epistype_ip">In-Patient (IP)</label>
                             </div>
                             <div class="ui radio checkbox">
@@ -91,7 +95,7 @@
                             </div>
                             <div class="ui radio checkbox">
                                 <input type="radio" name="epistype" value="OTC" id="epistype_otc">
-                                <label for="epistype_otc">OTC</label>
+                                <label for="epistype_otc">Over-the-counter (OTC)</label>
                             </div>
                         </div>
                     </div>
@@ -119,14 +123,14 @@
                 
                 <div style="float: right; padding: 5px 4px 10px 10px;">
                     <div class="mini ui basic buttons">
-                        <button id="btn_comp_pat" class="ui green icon button disabled">
+                        <!-- <button id="btn_comp_pat" class="ui green icon button disabled">
                             <i class="check circle outline icon"></i>
                             <span id="spn_comp_pat">Completed</span>
                         </button>
                         <button id="btn_inpr_pat" class="ui icon button disabled">
                             <i class="hourglass half icon"></i>
                             <span id="spn_inpr_pat">Prepared</span>
-                        </button>
+                        </button> -->
                         <button id="btn_call_pat" class="ui icon button">
                             <i class="bullhorn icon"></i>
                             <span id="spn_call_pat">Call Patient</span>

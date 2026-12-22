@@ -67,24 +67,27 @@ $(document).ready(function () {
         url: './pharmacy/table',
         filterVal: [moment().format("YYYY-MM-DD"),$('input:radio[name=epistype]:checked').val()]
     }
-
+    
     $('input:radio[name=epistype]').on('change',function(){
-        let epistype1  = $('input:radio[name=epistype]:checked').val();
-        if(epistype1 == 'OP') {
-            urlParam.filterVal[1]='OP';
+        let epistype1 = $('input:radio[name=epistype]:checked').val();
+        console.log(epistype1);
+        
+        if(epistype1 == 'ALL') {
+            urlParam.filterVal[1]='ALL';
             refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'IP'){
             urlParam.filterVal[1]='IP';
             refreshGrid("#jqGrid", urlParam);
+        }else if(epistype1 == 'OP') {
+            urlParam.filterVal[1]='OP';
+            refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'DP'){
             urlParam.filterVal[1]='DP';
             refreshGrid("#jqGrid", urlParam);
-        }else{
+        }else if(epistype1 == 'OTC'){
             urlParam.filterVal[1]='OTC';
             refreshGrid("#jqGrid", urlParam);
         }
-		
-        console.log(epistype1);
     });
     
     var istablet = $(window).width() <= 1024;
@@ -287,7 +290,6 @@ $(document).ready(function () {
                 //  $('#checkbox_completed').prop('checked', false);
                 // }
                 // getdata_physio();
-
             },
             ondblClickRow: function (rowid, iRow, iCol, e){
             },

@@ -187,16 +187,27 @@ class PharmacyController extends defaultController
                     //         }
                     // );
         });
-        // dd($request->filterVal[1]);
-        $table_patm = $table_patm->join('hisdb.queue', function ($join) use ($request){
-                    // $join = $join->on('queue.deptcode','=','episode.regdept');
-                    $join = $join->where('queue.reg_date','=',$request->filterVal[0]);
-                    $join = $join->where('queue.epistycode','=',$request->filterVal[1]);
-                    $join = $join->on('queue.mrn','=','episode.mrn');
-                    $join = $join->on('queue.episno','=','episode.episno');
-                    $join = $join->where('queue.deptcode','=','PHAR');
-                    $join = $join->where('queue.compcode','=',session('compcode'));
-        });
+        
+        if($request->filterVal[1] == 'ALL'){
+            $table_patm = $table_patm->join('hisdb.queue', function ($join) use ($request){
+                        // $join = $join->on('queue.deptcode','=','episode.regdept');
+                        $join = $join->where('queue.reg_date','=',$request->filterVal[0]);
+                        $join = $join->on('queue.mrn','=','episode.mrn');
+                        $join = $join->on('queue.episno','=','episode.episno');
+                        $join = $join->where('queue.deptcode','=','PHAR');
+                        $join = $join->where('queue.compcode','=',session('compcode'));
+            });
+        }else{
+            $table_patm = $table_patm->join('hisdb.queue', function ($join) use ($request){
+                        // $join = $join->on('queue.deptcode','=','episode.regdept');
+                        $join = $join->where('queue.reg_date','=',$request->filterVal[0]);
+                        $join = $join->where('queue.epistycode','=',$request->filterVal[1]);
+                        $join = $join->on('queue.mrn','=','episode.mrn');
+                        $join = $join->on('queue.episno','=','episode.episno');
+                        $join = $join->where('queue.deptcode','=','PHAR');
+                        $join = $join->where('queue.compcode','=',session('compcode'));
+            });
+        }
         
         $table_patm = $table_patm->leftJoin('hisdb.doctor', function ($join) use ($request){
                     $join = $join->on('doctor.doctorcode','=','episode.admdoctor');
