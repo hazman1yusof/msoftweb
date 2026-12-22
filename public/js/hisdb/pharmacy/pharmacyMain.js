@@ -290,6 +290,14 @@ $(document).ready(function () {
                 //  $('#checkbox_completed').prop('checked', false);
                 // }
                 // getdata_physio();
+                
+                if(selrowData('#jqGrid').epistycode == 'IP'){
+                    $('#phar_btn, #btn_disp_pat').show();
+                    $('#btn_comp_pat').hide();
+                }else{
+                    $('#phar_btn, #btn_comp_pat').show();
+                    $('#btn_disp_pat').hide();
+                }
             },
             ondblClickRow: function (rowid, iRow, iCol, e){
             },

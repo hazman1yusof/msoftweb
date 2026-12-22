@@ -247,6 +247,23 @@
 			  <div id="tab-phar" class="active in tab-pane fade">
 				<div id="qtyonhand_text_phar" style="color: #337ab7;"></div>
 				<div id="fail_msg_phar" class="fail_msg"></div>
+				
+				<!-- status: ordered, prepared, completed-OP, dispensed-IP -->
+				<div class="pull-right" style="padding-bottom: 10px; display: none;" id="phar_btn">
+					<button id="btn_inpr_pat" class="ui blue icon button">
+						<i class="hourglass half icon"></i>
+						<span id="spn_inpr_pat">Prepared</span>
+					</button>
+					<button id="btn_comp_pat" class="ui green icon button" style="display: none;">
+						<i class="check circle outline icon"></i>
+						<span id="spn_comp_pat">Completed</span>
+					</button>
+					<button id="btn_disp_pat" class="ui green icon button" style="display: none;">
+						<i class="check circle outline icon"></i>
+						<span id="spn_disp_pat">Dispensed</span>
+					</button>
+				</div>
+				
 				<div class='col-md-12' style="padding:0px" autocomplete="off">
 					<table id="jqGrid_phar" class="table table-striped"></table>
 					<div id="jqGrid_phar_pager"></div>

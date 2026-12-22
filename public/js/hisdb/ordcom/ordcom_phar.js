@@ -99,6 +99,7 @@ $(document).ready(function(){
 				formatter:totamountFormatter_phar,
 				editrules:{required: true},editoptions:{readonly: "readonly"},
 			},
+			{ label: 'Status', name: 'drugstatus', width: 100, classes: 'wrap text-uppercase', editable: true, editoptions: { readonly: 'readonly' } },
 			{ label: 'Dosage', name: 'remark', hidden: true },
 			{ label: 'recstatus', name: 'recstatus', width: 80, classes: 'wrap', hidden: true },
 			{ label: 'doscode', name: 'doscode', width: 80, classes: 'wrap', hidden: true },
@@ -169,6 +170,15 @@ $(document).ready(function(){
 				$('#jqGrid_phar_iledit,#jqGrid_phar_pagerDelete').hide();
 			}else if(selrowData('#jqGrid_phar').trxtype == 'OE' || selrowData('#jqGrid_phar').trxtype == 'PK'){
 				$('#jqGrid_phar_iledit,#jqGrid_phar_pagerDelete').show();
+			}
+			
+			if(selrowData('#jqGrid_phar').drugstatus == '' || selrowData('#jqGrid_phar').drugstatus == null){
+				$("#btn_inpr_pat, #btn_comp_pat, #btn_disp_pat").prop('disabled', false).removeClass('disabled');
+			}else if(selrowData('#jqGrid_phar').drugstatus == 'Prepared'){
+				$("#btn_inpr_pat").prop('disabled', true).addClass('disabled');
+				$("#btn_comp_pat, #btn_disp_pat").prop('disabled', false).removeClass('disabled');
+			}else if(selrowData('#jqGrid_phar').drugstatus == 'Completed' || selrowData('#jqGrid_phar').drugstatus == 'Dispensed'){
+				$("#btn_inpr_pat, #btn_comp_pat, #btn_disp_pat").prop('disabled', true).addClass('disabled');
 			}
 		},
 		ondblClickRow: function(rowId) {
@@ -338,7 +348,26 @@ $(document).ready(function(){
 		title: "Final Bill",	
 		onClickButton: function () {
 			final_bill("#jqGrid_phar", urlParam_phar);
-		},	
+		},
+	});
+	
+	$("#btn_inpr_pat").click(function (){
+		let urlparam = {
+			action: 'phar_prepared',
+		};
+		
+		let urlobj = {
+			_token: $("#csrf_token").val(),
+			id: selrowData('#jqGrid_phar').id
+		};
+		
+		$.post("./ordcom/form?"+$.param(urlparam), urlobj, function (data){
+			
+		}).fail(function (data){
+			refreshGrid("#jqGrid_phar", urlParam_phar);
+		}).done(function (data){
+			refreshGrid("#jqGrid_phar", urlParam_phar);
+		});
 	});
 
 });
