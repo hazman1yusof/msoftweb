@@ -72,13 +72,13 @@ $(document).ready(function () {
         let epistype1 = $('input:radio[name=epistype]:checked').val();
         console.log(epistype1);
         
-        if(epistype1 == 'ALL') {
+        if(epistype1 == 'ALL'){
             urlParam.filterVal[1]='ALL';
             refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'IP'){
             urlParam.filterVal[1]='IP';
             refreshGrid("#jqGrid", urlParam);
-        }else if(epistype1 == 'OP') {
+        }else if(epistype1 == 'OP'){
             urlParam.filterVal[1]='OP';
             refreshGrid("#jqGrid", urlParam);
         }else if(epistype1 == 'DP'){
@@ -292,11 +292,11 @@ $(document).ready(function () {
                 // getdata_physio();
                 
                 if(selrowData('#jqGrid').epistycode == 'IP'){
-                    $('#phar_btn, #btn_disp_pat').show();
-                    $('#btn_comp_pat').hide();
+                    $('#phar_btn, #btn_phar_disp').show();
+                    $('#btn_phar_comp').hide();
                 }else{
-                    $('#phar_btn, #btn_comp_pat').show();
-                    $('#btn_disp_pat').hide();
+                    $('#phar_btn, #btn_phar_comp').show();
+                    $('#btn_phar_disp').hide();
                 }
             },
             ondblClickRow: function (rowid, iRow, iCol, e){

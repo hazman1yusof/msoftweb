@@ -129,18 +129,21 @@ class OrdcomController extends defaultController
 
             case 'get_table_ordcom':
                 return $this->get_table_ordcom($request);
-
+            
             case 'final_bill':
                 return $this->final_bill_init($request);
             
             case 'phar_prepared':
                 return $this->phar_prepared($request);
             
+            case 'phar_completed':
+                return $this->phar_completed($request);
+            
             default:
                 return 'error happen..';
         }
     }
-
+    
     public function add(Request $request){
 
         DB::beginTransaction();
@@ -1657,9 +1660,10 @@ class OrdcomController extends defaultController
                     'frequency' => $this->givenullifempty($request->frequency),
                     'doscode' => $this->givenullifempty($request->doscode),
                     'ftxtdosage' => $this->givenullifempty($request->ftxtdosage),
-                    'addinstruction' => $this->givenullifempty($request->addinstruction)
+                    'addinstruction' => $this->givenullifempty($request->addinstruction),
+                    'drugstatus' => 'Ordered',
                 ]);
-
+        
         $this->add_psno($chgmast->chggroup,$request->mrn,$request->episno);
         $this->transfer_to_phar($request);
         
@@ -6263,8 +6267,8 @@ class OrdcomController extends defaultController
         $data_send['dfeedept_dflt'] = $ordcomtt_dfee->pvalue2;
         $data_send['dietdept_dflt'] = $ordcomtt_diet->pvalue2;
         $data_send['pkgdept_dflt'] = $dept->deptcode;
-        $data_send['othdept_dflt'] = $ordcomtt_disp->pvalue2;    
-
+        $data_send['othdept_dflt'] = $ordcomtt_disp->pvalue2;
+        
         return view('hisdb.ordcom.ordcom_iframe',$data_send,compact('mrn','episno','pat_mast_data','episode_data'));
     }
     
@@ -6293,5 +6297,37 @@ class OrdcomController extends defaultController
         }
         
     }
-
+    
+    public function phar_completed(Request $request){
+        
+        DB::beginTransaction();
+        
+        try {
+            
+            if($request->epistycode == 'IP'){
+                $drugstatus = 'Dispensed';
+            }else{
+                $drugstatus = 'Completed';
+            }
+            
+            DB::table('hisdb.chargetrx')
+                ->where('id','=',$request->id)
+                ->update([
+                    'drugstatus' => $drugstatus,
+                    'lastuser' => session('username'),
+                    'lastupdate' => Carbon::now("Asia/Kuala_Lumpur")
+                ]);
+            
+            DB::commit();
+            
+        } catch (\Exception $e) {
+            
+            DB::rollback();
+            
+            return response($e->getMessage(), 500);
+            
+        }
+        
+    }
+    
 }

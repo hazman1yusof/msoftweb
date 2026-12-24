@@ -250,17 +250,17 @@
 				
 				<!-- status: ordered, prepared, completed-OP, dispensed-IP -->
 				<div class="pull-right" style="padding-bottom: 10px; display: none;" id="phar_btn">
-					<button id="btn_inpr_pat" class="ui blue icon button">
+					<button id="btn_phar_inpr" class="ui blue icon button">
 						<i class="hourglass half icon"></i>
-						<span id="spn_inpr_pat">Prepared</span>
+						<span id="spn_phar_inpr">Prepared</span>
 					</button>
-					<button id="btn_comp_pat" class="ui green icon button" style="display: none;">
+					<button id="btn_phar_comp" class="ui green icon button" style="display: none;">
 						<i class="check circle outline icon"></i>
-						<span id="spn_comp_pat">Completed</span>
+						<span id="spn_phar_comp">Completed</span>
 					</button>
-					<button id="btn_disp_pat" class="ui green icon button" style="display: none;">
+					<button id="btn_phar_disp" class="ui green icon button" style="display: none;">
 						<i class="check circle outline icon"></i>
-						<span id="spn_disp_pat">Dispensed</span>
+						<span id="spn_phar_disp">Dispensed</span>
 					</button>
 				</div>
 				

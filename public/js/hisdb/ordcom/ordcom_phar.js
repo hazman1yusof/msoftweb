@@ -172,13 +172,13 @@ $(document).ready(function(){
 				$('#jqGrid_phar_iledit,#jqGrid_phar_pagerDelete').show();
 			}
 			
-			if(selrowData('#jqGrid_phar').drugstatus == '' || selrowData('#jqGrid_phar').drugstatus == null){
-				$("#btn_inpr_pat, #btn_comp_pat, #btn_disp_pat").prop('disabled', false).removeClass('disabled');
+			if(selrowData('#jqGrid_phar').drugstatus == 'Ordered' || selrowData('#jqGrid_phar').drugstatus == '' || selrowData('#jqGrid_phar').drugstatus == null){
+				$("#btn_phar_inpr, #btn_phar_comp, #btn_phar_disp").prop('disabled', false).removeClass('disabled');
 			}else if(selrowData('#jqGrid_phar').drugstatus == 'Prepared'){
-				$("#btn_inpr_pat").prop('disabled', true).addClass('disabled');
-				$("#btn_comp_pat, #btn_disp_pat").prop('disabled', false).removeClass('disabled');
+				$("#btn_phar_inpr").prop('disabled', true).addClass('disabled');
+				$("#btn_phar_comp, #btn_phar_disp").prop('disabled', false).removeClass('disabled');
 			}else if(selrowData('#jqGrid_phar').drugstatus == 'Completed' || selrowData('#jqGrid_phar').drugstatus == 'Dispensed'){
-				$("#btn_inpr_pat, #btn_comp_pat, #btn_disp_pat").prop('disabled', true).addClass('disabled');
+				$("#btn_phar_inpr, #btn_phar_comp, #btn_phar_disp").prop('disabled', true).addClass('disabled');
 			}
 		},
 		ondblClickRow: function(rowId) {
@@ -332,44 +332,84 @@ $(document).ready(function(){
 					$("#jqGridPagerDelete,#jqGridPagerRefresh").show();	
 				}
 			}	
-		},	
-	}).jqGrid('navButtonAdd', "#jqGrid_phar_pager", {	
-		id: "jqGrid_phar_pagerRefresh",	
-		caption: "", cursor: "pointer", position: "last",	
-		buttonicon: "glyphicon glyphicon-refresh",	
-		title: "Refresh Table",	
+		},
+	}).jqGrid('navButtonAdd', "#jqGrid_phar_pager", {
+		id: "jqGrid_phar_pagerRefresh",
+		caption: "", cursor: "pointer", position: "last",
+		buttonicon: "glyphicon glyphicon-refresh",
+		title: "Refresh Table",
 		onClickButton: function () {
-			refreshGrid("#jqGrid_phar", urlParam_phar);	
-		},	
-	}).jqGrid('navButtonAdd', "#jqGrid_phar_pager", {	
-		id: "jqGrid_phar_pagerFinalBill",	
+			refreshGrid("#jqGrid_phar", urlParam_phar);
+		},
+	}).jqGrid('navButtonAdd', "#jqGrid_phar_pager", {
+		id: "jqGrid_phar_pagerFinalBill",
 		caption: "Final Bill", cursor: "pointer", position: "last",
-		buttonicon: "",	
-		title: "Final Bill",	
+		buttonicon: "",
+		title: "Final Bill",
 		onClickButton: function () {
 			final_bill("#jqGrid_phar", urlParam_phar);
 		},
 	});
 	
-	$("#btn_inpr_pat").click(function (){
-		let urlparam = {
-			action: 'phar_prepared',
-		};
+	$("#btn_phar_inpr").click(function (){
+		selRowId = $("#jqGrid_phar").jqGrid('getGridParam', 'selrow');
 		
-		let urlobj = {
-			_token: $("#csrf_token").val(),
-			id: selrowData('#jqGrid_phar').id
-		};
-		
-		$.post("./ordcom/form?"+$.param(urlparam), urlobj, function (data){
-			
-		}).fail(function (data){
-			refreshGrid("#jqGrid_phar", urlParam_phar);
-		}).done(function (data){
-			refreshGrid("#jqGrid_phar", urlParam_phar);
-		});
+		if(!selRowId){
+			alert('Please select row');
+		}else{
+			if(confirm("Are you sure you want to proceed?") == true){
+				let urlparam = {
+					action: 'phar_prepared',
+				};
+				
+				let urlobj = {
+					_token: $("#csrf_token").val(),
+					id: selrowData('#jqGrid_phar').id,
+				};
+				
+				$.post("./ordcom/form?"+$.param(urlparam), urlobj, function (data){
+					
+				}).fail(function (data){
+					refreshGrid("#jqGrid_phar", urlParam_phar);
+				}).done(function (data){
+					refreshGrid("#jqGrid_phar", urlParam_phar);
+				});
+			}else{
+				$("#jqGridPagerDelete,#jqGridPagerRefresh").show();
+			}
+		}
 	});
-
+	
+	$("#btn_phar_comp, #btn_phar_disp").click(function (){
+		selRowId = $("#jqGrid_phar").jqGrid('getGridParam', 'selrow');
+		
+		if(!selRowId){
+			alert('Please select row');
+		}else{
+			if(confirm("Are you sure you want to proceed?") == true){
+				let urlparam = {
+					action: 'phar_completed',
+				};
+				
+				let urlobj = {
+					_token: $("#csrf_token").val(),
+					id: selrowData('#jqGrid_phar').id,
+					epistycode: selrowData('#jqGrid').epistycode, // from phar pt list
+				};
+				
+				$.post("./ordcom/form?"+$.param(urlparam), urlobj, function (data){
+					
+				}).fail(function (data){
+					refreshGrid("#jqGrid_phar", urlParam_phar);
+				}).done(function (data){
+					refreshGrid("#jqGrid_phar", urlParam_phar);
+				});
+			}else{
+				$("#jqGridPagerDelete,#jqGridPagerRefresh").show();
+			}
+		}
+	});
+	
 });
 	
 var myEditOptions_phar = {
