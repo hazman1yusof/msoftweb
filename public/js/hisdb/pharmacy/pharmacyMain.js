@@ -413,6 +413,11 @@ $(document).ready(function () {
         timer_stop_tbl();
         $('button#timer_play').removeClass('disabled');
         $('button#timer_stop').addClass('disabled');
+        
+        let ids = $("#jqGrid").getDataIDs();
+        if(ids.length > 0){
+            $("#jqGrid").setSelection(ids[0], false);
+        }
     });
     
     var fetch_tbl,fetch_evt;
